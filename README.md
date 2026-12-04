@@ -14,7 +14,7 @@ Personal portfolio for Yatin Danani, Combined Computer Science and Mathematics (
 
 ## Stack
 
-A single static `index.html` (HTML, CSS, a little vanilla JS) with the Manrope font from Google Fonts. No build step. It follows the system light/dark setting and is responsive down to 360px.
+A single static `index.html` (HTML, CSS, vanilla JS). The hero is a live canvas neural network, and the "Trace the network" section maps skills (inputs) to roles and projects (hidden layer) to results (outputs). Fonts: Space Grotesk and Inter from Google Fonts. No build step. It follows the system light/dark setting and is responsive down to 360px.
 
 `profile-web.jpg` is the optimised portrait used on the page; `profile.jpg` is the original.
 
