@@ -44,7 +44,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
 </style>
 <header class="nav"><div class="wrap">
   <a class="mark" href="#top"><i aria-hidden="true"></i>Yatin Danani</a>
-  <nav aria-label="Sections"><a href="#network">Network</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#contact">Contact</a></nav>
+  <nav aria-label="Sections"><a href="#network">Network</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Inputs</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -141,72 +141,137 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
 </div></section>
 
 <style>
-.xp{margin-top:40px;position:relative}
-.xp::before{content:"";position:absolute;left:7px;top:10px;bottom:10px;width:2px;background:linear-gradient(var(--fire),var(--line))}
-.job{position:relative;padding:0 0 44px 44px}
-.job:last-child{padding-bottom:0}
-.job::before{content:"";position:absolute;left:0;top:6px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:3px solid var(--fire)}
-.when{color:var(--slate);font-weight:600;font-size:14px}
-.job h3{font-size:24px;margin-top:6px}
+.xhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.flowkey{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--slate);font-size:14px;font-weight:600}
+.flowkey i{width:26px;height:2px;background:repeating-linear-gradient(90deg,var(--fire) 0 5px,transparent 5px 9px)}
+.xp{margin-top:40px;position:relative;display:grid;gap:28px}
+.xp::before{content:"";position:absolute;left:11px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--fire),var(--line))}
+.job{position:relative;padding-left:48px}
+.job::before{content:"";position:absolute;left:2px;top:22px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--fire)}
+.job.act::before{background:var(--fire);animation:pulse 2s infinite}
+.jcard{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden}
+.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:22px 26px;border-bottom:1px solid var(--line);background:var(--soft)}
+.jh h3{font-size:clamp(21px,2.2vw,26px)}
 .org{color:var(--slate);margin:6px 0 0;font-weight:600}
-.job ul{margin:14px 0 0;padding-left:1.1em;max-width:74ch}
-.job li{margin:7px 0}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-details{margin-top:10px}
+.when{text-align:right;color:var(--slate);font-weight:600;font-size:14px;white-space:nowrap}
+.when small{display:block;font-weight:500}
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--fireink);font-weight:700;font-size:13px;margin-bottom:4px}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fire)}
+.fwd{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,15rem);gap:44px;padding:26px}
+.fwd>div{position:relative}
+.fwd h4{font:600 13px Inter,sans-serif;color:var(--slate);margin:0 0 12px}
+.fwd>div:not(:last-child)::after{content:"";position:absolute;top:50%;right:-36px;width:28px;height:2px;background:repeating-linear-gradient(90deg,var(--fire) 0 5px,transparent 5px 9px);background-size:18px 2px;animation:dash 1s linear infinite}
+.fwd>div:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 4px);right:-41px;border:5px solid transparent;border-left:7px solid var(--fire);border-right:0}
+@keyframes dash{to{background-position:18px 0}}
+.ins{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.ins li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:5px 11px;border:1.5px solid var(--line);border-radius:999px}
+.ins li::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);flex:none}
+.did{margin:0;padding-left:1.1em}
+.did li{margin:0 0 9px}
+.did li::marker{color:var(--fire)}
+.outs{display:grid;gap:10px}
+.o{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--fire) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--fire) 30%,var(--line))}
+.o b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--fireink);white-space:nowrap}
+.o span{display:block;font-size:13.5px;line-height:1.4;margin-top:3px}
+details{margin-top:6px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;color:var(--fireink)}
+@media(max-width:1000px){.fwd{grid-template-columns:minmax(0,12rem) minmax(0,1fr)}.fout{grid-column:1/-1}.fwd>.fmid::after,.fwd>.fmid::before{display:none}.outs{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}}
+@media(max-width:680px){.job{padding-left:0}.xp::before,.job::before{display:none}.jh{padding:18px}.when{text-align:left}.fwd{grid-template-columns:1fr;gap:40px;padding:20px 18px}
+ .ins{flex-direction:row;flex-wrap:wrap}
+ .fwd>div:not(:last-child)::after{display:block;top:auto;bottom:-32px;right:auto;left:24px;width:2px;height:24px;background:repeating-linear-gradient(180deg,var(--fire) 0 5px,transparent 5px 9px);background-size:2px 18px;animation:none}
+ .fwd>div:not(:last-child)::before{display:block;top:auto;bottom:-40px;right:auto;left:20px;border:5px solid transparent;border-top:7px solid var(--fire);border-bottom:0}}
 </style>
 <section class="band" id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <p class="lede">Production engineering on a three-person team, and two research roles in safety assurance and reinforcement learning.</p>
+  <div class="xhead">
+    <div><h2>Experience</h2><p class="lede">Each role read as a forward pass: the tools that went in, the work they powered, and what came out the other side.</p></div>
+    <div class="flowkey">Inputs <i></i> Work <i></i> Outputs</div>
+  </div>
   <div class="xp">
-    <article class="job">
-      <div class="when">Sep 2026 – Present · Vancouver, BC (hybrid)</div>
-      <h3>Digital Analyst (Co-op)</h3>
-      <p class="org">PS&amp;Co Data Lab · one of three engineers shipping the Intelligence Hub</p>
-      <ul>
-        <li>Built server-side PDF export for AI-generated executive reports: a Node.js/Express endpoint driving Gotenberg (headless Chromium) on Cloud Run, files in Cloud Storage behind signed URLs, with live progress in React through Firestore listeners.</li>
-        <li>Shipped it to test and production through GitHub Actions with least-privilege IAM per environment, then diagnosed a production-only failure (missing config and URL-signing permissions) and restored delivery.</li>
-        <li>Traced survey results showing 0% for answers people had actually chosen to mojibake and Windows-1252 vs UTF-8 mismatches. A read-only scan of Firebase Storage found 71 of 299 schemas affected; 5 encoding fixes now clean new uploads automatically.</li>
-        <li>Replaced 7 duplicated copies of question-matching logic with one shared matcher, and wrote a design doc planning the comparison-feature fixes as 11 small releases.</li>
-      </ul>
-      <details><summary>More from this role</summary><ul>
-        <li>Session policy with Firebase Authentication capping sessions at 7 days with an opt-in "Keep me signed in", plus a fix for a state bug that showed the login prompt to signed-in users.</li>
-        <li>Role-gated admin user deletion through an Express endpoint and the Firebase Admin SDK that blocks deleting Super Admins, with accessible themed confirmation modals.</li>
-        <li>An import health check panel reporting per-file encoding results, repaired characters and unmatched answers, so problems surface at upload instead of in client reports.</li>
-        <li>A shared "not asked" placeholder so missing questions show "—" instead of a misleading 0%, and label-based answer matching for comparisons (in progress).</li>
-        <li>Small single-purpose pull requests with written test plans, peer code review, and release notes for technical and non-technical colleagues.</li>
-      </ul></details>
-      <div class="tags"><span>Node.js</span><span>Express</span><span>React</span><span>TypeScript</span><span>Firebase</span><span>Cloud Run</span><span>IAM</span><span>GitHub Actions</span></div>
-    </article>
-    <article class="job">
-      <div class="when">Oct 2026 – Present · Victoria, BC</div>
-      <h3>Research Assistant, Safety Assurance &amp; NLP</h3>
-      <p class="org">University of Victoria · supervised by Prof. Simon Diemert</p>
-      <ul>
-        <li>Building a Python pipeline (pandas, sentence-transformers, PyTorch) that tests whether text embedding models capture semantic similarity between failure modes in safety-critical systems.</li>
-        <li>Parsed a 500-node assurance case for CERN's Large Hadron Collider, extracted 106 defeaters, and resolved the argument graph to classify each by the node it attacks.</li>
-        <li>Designed a reproducible stratified sample (n = 20, 190 pairwise comparisons) for expert similarity coding.</li>
-        <li>Compared 3 open-weight embedding models and found only moderate agreement (Spearman ρ = 0.65–0.85), so the choice of model materially changes similarity-based safety analyses.</li>
-      </ul>
-      <div class="tags"><span>Python</span><span>PyTorch</span><span>sentence-transformers</span><span>pandas</span></div>
-    </article>
-    <article class="job">
-      <div class="when">Feb 2026 – Jun 2026 · Victoria, BC</div>
-      <h3>Undergraduate Research Assistant</h3>
-      <p class="org">GAIDG Lab, University of Victoria</p>
-      <ul>
-        <li>Built a custom Gymnasium environment for stochastic energy dispatch, modelling uncertainty with clipped Gaussians across 48 half-hour intervals.</li>
-        <li>Trained a Soft Actor-Critic agent with stable-baselines3 for 200K timesteps to convergence (~315 mean reward), with QA checks before results went downstream.</li>
-        <li>Replaced flat cost assumptions with nonlinear cost modelling and built an automated validation pipeline for the generated datasets.</li>
-      </ul>
-      <div class="tags"><span>Gymnasium</span><span>stable-baselines3</span><span>PyTorch</span><span>SAC</span></div>
-    </article>
+
+    <article class="job act"><div class="jcard">
+      <header class="jh">
+        <div><h3>Digital Analyst (Co-op)</h3><p class="org">PS&amp;Co Data Lab · one of three engineers shipping the Intelligence Hub</p></div>
+        <div class="when"><span class="live">Active</span><br>Sep 2026 – Present<small>Vancouver, BC (hybrid)</small></div>
+      </header>
+      <div class="fwd">
+        <div class="fin"><h4>Inputs</h4><ul class="ins"><li>Node.js / Express</li><li>React / TypeScript</li><li>Firebase</li><li>Cloud Run + Storage</li><li>IAM</li><li>GitHub Actions</li><li>Gotenberg</li></ul></div>
+        <div class="fmid"><h4>What I built</h4>
+          <ul class="did">
+            <li><strong>PDF export for AI-generated executive reports:</strong> an Express endpoint driving Gotenberg (headless Chromium) on Cloud Run, files in Cloud Storage behind signed URLs, two layouts, and live progress in React through Firestore listeners.</li>
+            <li><strong>Shipped to test and production</strong> through GitHub Actions with least-privilege IAM per environment, then traced a production-only failure to missing config and URL-signing permissions and restored delivery.</li>
+            <li><strong>Survey encoding bug:</strong> traced answers showing 0% to mojibake and Windows-1252 vs UTF-8 mismatches, scanned stored schemas read-only, and shipped fixes so new uploads are cleaned automatically.</li>
+            <li><strong>Comparison feature:</strong> replaced duplicated question-matching logic with one shared matcher and wrote the design doc planning the remaining fixes.</li>
+          </ul>
+          <details><summary>More from this role</summary><ul class="did">
+            <li>Session policy with Firebase Authentication capping sessions at 7 days with an opt-in "Keep me signed in", plus a fix for a state bug that showed the login prompt to signed-in users.</li>
+            <li>Role-gated admin user deletion through an Express endpoint and the Firebase Admin SDK that blocks deleting Super Admins, with accessible themed confirmation modals.</li>
+            <li>An import health check panel reporting per-file encoding results, repaired characters and unmatched answers, so problems surface at upload instead of in client reports.</li>
+            <li>A shared "not asked" placeholder so missing questions show "—" instead of a misleading 0%, and label-based answer matching for comparisons (in progress).</li>
+            <li>Small single-purpose pull requests with written test plans, peer code review, and release notes for technical and non-technical colleagues.</li>
+          </ul></details>
+        </div>
+        <div class="fout"><h4>Outputs</h4><div class="outs">
+          <div class="o"><b>71 / 299</b><span>stored survey schemas found corrupted</span></div>
+          <div class="o"><b>5 fixes</b><span>shipped so new uploads clean themselves</span></div>
+          <div class="o"><b>7 → 1</b><span>duplicated matchers merged into one</span></div>
+          <div class="o"><b>2 envs</b><span>PDF export live in test and production</span></div>
+        </div></div>
+      </div>
+    </div></article>
+
+    <article class="job act"><div class="jcard">
+      <header class="jh">
+        <div><h3>Research Assistant, Safety Assurance &amp; NLP</h3><p class="org">University of Victoria · supervised by Prof. Simon Diemert</p></div>
+        <div class="when"><span class="live">Active</span><br>Oct 2026 – Present<small>Victoria, BC</small></div>
+      </header>
+      <div class="fwd">
+        <div class="fin"><h4>Inputs</h4><ul class="ins"><li>Python</li><li>PyTorch</li><li>sentence-transformers</li><li>pandas</li><li>Graph parsing</li></ul></div>
+        <div class="fmid"><h4>What I built</h4>
+          <ul class="did">
+            <li><strong>An evaluation pipeline</strong> testing whether text embedding models capture semantic similarity between failure modes in safety-critical systems.</li>
+            <li><strong>Parsed CERN's Large Hadron Collider assurance case</strong> from the Socrates tool, extracted every defeater (failure hypothesis), and resolved the argument graph to classify each by the node it attacks.</li>
+            <li><strong>A reproducible stratified sample</strong> as a representative test set for expert similarity coding.</li>
+            <li><strong>Compared three open-weight models</strong> on pairwise cosine similarity and showed that the choice of model materially changes similarity-based safety analyses.</li>
+          </ul>
+        </div>
+        <div class="fout"><h4>Outputs</h4><div class="outs">
+          <div class="o"><b>500 nodes</b><span>assurance case parsed</span></div>
+          <div class="o"><b>106</b><span>defeaters extracted and classified</span></div>
+          <div class="o"><b>190</b><span>pairwise comparisons for expert coding</span></div>
+          <div class="o"><b>ρ 0.65–0.85</b><span>cross-model agreement: only moderate</span></div>
+        </div></div>
+      </div>
+    </div></article>
+
+    <article class="job"><div class="jcard">
+      <header class="jh">
+        <div><h3>Undergraduate Research Assistant</h3><p class="org">GAIDG Lab, University of Victoria</p></div>
+        <div class="when">Feb 2026 – Jun 2026<small>Victoria, BC</small></div>
+      </header>
+      <div class="fwd">
+        <div class="fin"><h4>Inputs</h4><ul class="ins"><li>Python</li><li>Gymnasium</li><li>stable-baselines3</li><li>PyTorch</li></ul></div>
+        <div class="fmid"><h4>What I built</h4>
+          <ul class="did">
+            <li><strong>A custom Gymnasium environment</strong> for stochastic energy dispatch, modelling real-world uncertainty with clipped Gaussian distributions over a full 24-hour horizon.</li>
+            <li><strong>Trained a Soft Actor-Critic agent</strong> to convergence, with quality checks on model outputs before results went downstream.</li>
+            <li><strong>Nonlinear cost modelling</strong> in place of flat assumptions, plus an automated validation pipeline for the generated datasets and reproducible documentation for the team.</li>
+          </ul>
+        </div>
+        <div class="fout"><h4>Outputs</h4><div class="outs">
+          <div class="o"><b>48</b><span>half-hour intervals per episode</span></div>
+          <div class="o"><b>200K</b><span>training timesteps to convergence</span></div>
+          <div class="o"><b>~315</b><span>mean reward at convergence</span></div>
+        </div></div>
+      </div>
+    </div></article>
+
   </div>
 </div></section>
 
 <style>
 .projects{background:var(--soft);border-block:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
 .card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;overflow:hidden}
 .card .k{font:700 36px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--fireink)}
@@ -270,17 +335,53 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 </div></section>
 
 <style>
-.skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 48px;margin-top:28px}
-.sk{padding:16px 0;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,10rem) minmax(0,1fr);gap:6px 20px}
-.sk h3{font:700 15px Inter,sans-serif;padding-top:4px;letter-spacing:0}
-.sk .tags{margin:0}
-@media(max-width:900px){.skills{grid-template-columns:1fr}}
-@media(max-width:520px){.sk{grid-template-columns:1fr}}
+.skhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:24px 48px;align-items:end}
+.read{background:var(--ink);color:var(--bg);border-radius:22px;padding:20px 22px;min-height:150px}
+.read .k{font-size:13px;font-weight:600;color:var(--fire)}
+.read h3{font-size:24px;margin-top:6px;display:flex;align-items:center;gap:10px}
+.read h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--fire);flex:none}
+.read p{margin:8px 0 0;font-size:15px;color:color-mix(in srgb,var(--bg) 72%,transparent)}
+.wires{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.wires a{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;text-decoration:none;border:1px solid color-mix(in srgb,var(--bg) 28%,transparent);display:inline-flex;align-items:center;gap:6px}
+.wires a::before{content:"→";color:var(--fire)}
+.wires a:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
+.skbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:32px}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:var(--slate);font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.wkey{display:flex;align-items:center;gap:8px;color:var(--slate);font-size:14px;font-weight:600}
+.clus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
+.cl{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px}
+.cl h3{font:700 15px Inter,sans-serif;letter-spacing:0;display:flex;justify-content:space-between;gap:8px}
+.cl h3 small{color:var(--slate);font-weight:600}
+.cl .nodes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,opacity .2s}
+.sn::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;border:2px solid var(--ink)}
+.sn.w::before{background:var(--ink)}
+.sn .wt{display:inline-flex;gap:2px}
+.sn .wt i{width:4px;height:4px;border-radius:50%;background:var(--fire)}
+.sn:hover{border-color:var(--fire)}
+.sn.sel{border-color:var(--fire);background:color-mix(in srgb,var(--fire) 12%,var(--bg))}
+.sn.sel::before{border-color:var(--fire);background:var(--fire)}
+.sn.peer{border-color:color-mix(in srgb,var(--fire) 45%,var(--line))}
+.clus.only .sn:not(.w){display:none}
+.cert{margin-top:18px;color:var(--slate);font-weight:600;font-size:15px}
+.cert b{color:var(--ink)}
+@media(max-width:1100px){.clus{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.skhead{grid-template-columns:1fr}}
+@media(max-width:560px){.clus{grid-template-columns:1fr}}
 </style>
 <section class="band" id="skills"><div class="wrap">
-  <h2>Every input</h2>
-  <p class="lede">The full list of tools I work with.</p>
-  <div class="skills" id="skl"></div>
+  <div class="skhead">
+    <div><h2>Every input</h2><p class="lede">The full input layer. Filled nodes are wired into roles or projects on this page, and the red dots show how many each one feeds. Select any node to follow its connections.</p></div>
+    <div class="read" id="read" aria-live="polite"></div>
+  </div>
+  <div class="skbar">
+    <div class="seg" role="group" aria-label="Filter skills"><button type="button" aria-pressed="true" data-f="all">All inputs</button><button type="button" aria-pressed="false" data-f="w">Wired into my work</button></div>
+    <span class="wkey"><span class="sn w" style="pointer-events:none;min-height:30px">Example <span class="wt"><i></i><i></i></span></span> = feeds 2 roles or projects</span>
+  </div>
+  <div class="clus" id="clus"></div>
+  <p class="cert">Certification: <b>AEO Fundamentals</b></p>
 </div></section>
 
 <style>
@@ -475,19 +576,44 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
   light(HID[0].id);
   if (!reduce) timer = setInterval(() => { if (!auto) return; ai = (ai + 1) % HID.length; light(HID[ai].id); }, 3600);
 
-  /* ---------- Full skills list ---------- */
-  const skills = [
-    ["Languages", ["Python","TypeScript","JavaScript","Java","SQL","R","HTML5","CSS","GLSL"]],
-    ["Frontend", ["React","Next.js","Tailwind CSS","Vite","Recharts","Highcharts"]],
-    ["Backend", ["Node.js","Express","FastAPI","Flask","Flask-SocketIO","SQLAlchemy","REST APIs","WebSockets"]],
-    ["ML and data", ["PyTorch","stable-baselines3","Gymnasium","scikit-learn","XGBoost","pandas","NumPy","sentence-transformers","RAG pipelines","Claude API","OpenAI API"]],
-    ["Cloud and DevOps", ["Google Cloud (Cloud Run, Storage, IAM, Logging)","Docker","GitHub Actions","CI/CD","GHCR","Railway"]],
-    ["Databases and auth", ["PostgreSQL","MongoDB","Firebase (Auth, Firestore, Admin SDK, Storage, Rules)"]],
-    ["Tools", ["Git","GitHub code review","Gotenberg / headless Chromium","OpenGL"]],
-    ["Certifications", ["AEO Fundamentals"]]
+  /* ---------- Every input: weighted skill nodes ---------- */
+  const WK = {
+    P: ["PS&Co Data Lab", "#experience"], S: ["Safety Assurance research", "#experience"], G: ["GAIDG Lab RL", "#experience"],
+    K: ["Puck Prep", "#projects"], H: ["Rental Housing Analytics", "#projects"], R: ["Ray Tracer", "#projects"]
+  };
+  const SK = [
+    ["Languages", [["Python","SGKHR"],["TypeScript","P"],["JavaScript","P"],["SQL","H"],["GLSL","R"],["Java",""],["R",""],["HTML5","P"],["CSS","P"]]],
+    ["Frontend", [["React","PK"],["Next.js","H"],["Recharts","H"],["Tailwind CSS",""],["Vite",""],["Highcharts",""]]],
+    ["Backend", [["Node.js","P"],["Express","P"],["REST APIs","PH"],["FastAPI","H"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["SQLAlchemy","H"],["Flask-Limiter",""],["bcrypt",""]]],
+    ["ML and data", [["PyTorch","SG"],["Gymnasium","G"],["stable-baselines3","G"],["sentence-transformers","S"],["pandas","S"],["XGBoost","H"],["Claude API","K"],["scikit-learn",""],["NumPy",""],["Matplotlib",""],["RAG pipelines",""],["OpenAI API",""]]],
+    ["Cloud and DevOps", [["GitHub Actions","PH"],["CI/CD","PH"],["Google Cloud Run","P"],["Cloud Storage","P"],["IAM","P"],["gcloud CLI","P"],["Docker","H"],["GHCR","H"],["Railway","H"],["Cloud Logging",""]]],
+    ["Databases and auth", [["Firebase Auth","P"],["Firestore","P"],["Firebase Admin SDK","P"],["Firebase Storage","P"],["PostgreSQL","H"],["MongoDB",""]]],
+    ["Tools", [["Git","P"],["GitHub code review","P"],["Gotenberg","P"],["OpenGL","R"]]],
+    ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","P"],["Cross-functional collaboration","P"],["Technical communication","P"]]]
   ];
-  document.getElementById("skl").innerHTML = skills.map(([h, xs]) =>
-    `<div class="sk"><h3>${h}</h3><div class="tags">${xs.map(x => `<span>${x}</span>`).join("")}</div></div>`).join("");
+  const clus = document.getElementById("clus"), read = document.getElementById("read");
+  clus.innerHTML = SK.map(([h, xs]) =>
+    `<div class="cl"><h3>${h}<small>${xs.length} nodes</small></h3><div class="nodes">${xs.map(([n, w]) =>
+      `<button type="button" class="sn${w ? " w" : ""}" data-n="${n}" data-w="${w}">${n}${w ? `<span class="wt" aria-label="feeds ${w.length}">${[...w].map(() => "<i></i>").join("")}</span>` : ""}</button>`
+    ).join("")}</div></div>`).join("");
+  function pick(btn) {
+    clus.querySelectorAll(".sn").forEach(b => b.classList.remove("sel", "peer"));
+    btn.classList.add("sel");
+    const w = btn.dataset.w, n = btn.dataset.n;
+    if (w) clus.querySelectorAll(".sn.w").forEach(b => { if (b !== btn && [...b.dataset.w].some(c => w.includes(c))) b.classList.add("peer"); });
+    read.innerHTML = w
+      ? `<div class="k">Input node · feeds ${w.length} ${w.length === 1 ? "unit" : "units"}</div><h3>${n}</h3><p>Wired into:</p><div class="wires">${[...w].map(c => `<a href="${WK[c][1]}">${WK[c][0]}</a>`).join("")}</div>`
+      : `<div class="k">Input node</div><h3>${n}</h3><p>Part of my toolkit from coursework and side work. Not yet wired into a role or project on this page.</p>`;
+  }
+  clus.addEventListener("click", e => { const b = e.target.closest(".sn"); if (b) pick(b); });
+  clus.addEventListener("pointerover", e => { const b = e.target.closest(".sn"); if (b && e.pointerType === "mouse") pick(b); });
+  clus.addEventListener("focusin", e => { const b = e.target.closest(".sn"); if (b) pick(b); });
+  document.querySelector(".seg").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
+    clus.classList.toggle("only", b.dataset.f === "w");
+  });
+  pick(clus.querySelector(".sn"));
 }
 </script>
 </body>
