@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Puck Prep · Yatin Danani</title>
+<meta name="description" content="Forecasting what fans will buy, stand by stand and period by period, before the puck drops at Save-on-Foods Memorial Centre.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
+  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+
+<section class="band top"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">Projects</a> / Puck Prep</div>
+  <div class="kind">Hackathon project · Mar 2026</div>
+  <h1>Puck Prep: AI demand forecasting for the Victoria Royals</h1>
+  
+  <p class="tag">Forecasting what fans will buy, stand by stand and period by period, before the puck drops at Save-on-Foods Memorial Centre.</p>
+  <div class="links"><a class="btn p" href="https://github.com/YatinDanani/VIC_SAVE_PUCK">Code on GitHub</a><a class="btn" href="../index.html#projects">All projects</a></div>
+  <div class="stats"><div class="st"><b>240K+</b><span>point-of-sale transactions</span></div><div class="st"><b>67 games</b><span>across two WHL seasons</span></div><div class="st"><b>±15%</b><span>median forecast error</span></div><div class="st"><b>3</b><span>crowd archetypes</span></div></div>
+  <div class="stack" aria-label="Tools used"><span>Python</span><span>pandas</span><span>NumPy</span><span>scikit-learn</span><span>Flask-SocketIO</span><span>FastAPI</span><span>WebSockets</span><span>React</span><span>Vite</span><span>Recharts</span><span>Claude Haiku</span></div>
+</div></section>
+
+<section class="band arch"><div class="wrap">
+  <h2>How it's wired</h2>
+  <p class="lede">Data flows left to right, from raw sales to a live dashboard. The loop along the bottom is the feedback path: each post-game report feeds the next forecast. Hover any node to trace its connections.</p>
+  <div class="netw" id="netw"><svg aria-hidden="true"></svg><div class="cols"></div></div>
+  <p class="nethint">Hover or tap a node to light up what it connects to.</p>
+</div></section>
+
+<div class="band body"><div class="wrap">
+  <nav class="toc" aria-label="On this page"><a href="#problem">The problem</a><a href="#does">What it does</a><a href="#crowds">Crowd archetypes</a><a href="#valid">How I validated it</a><a href="#live">Live simulation</a><a href="#role">My role</a></nav>
+  <div><section class="sec" id="problem"><h2>The problem</h2><p>Arena food and beverage runs on guesswork, and every wrong guess costs something:</p>
+<ul><li><strong>Long lines</strong> keep fans away from the game and hurt the night.</li>
+<li><strong>Understocked items</strong> mean sales that never happen.</li>
+<li><strong>Overprepped perishables</strong> go straight in the bin.</li></ul>
+<p>The question we set out to answer: given who is coming to tonight's game, how much of each item will each stand sell in each part of the game?</p></section><section class="sec" id="does"><h2>What it does</h2><ol class="steps">
+<li><strong>Forecasts demand</strong> per stand, per item and per time window (pre-game, each period, each intermission) before every game.</li>
+<li><strong>Builds a prep plan</strong> tuned to how long food lasts: shelf-stable items are prepped to 95% of forecast, medium-life items to 85% and short-life items to 75%, so waste is cut where it costs most.</li>
+<li><strong>Watches the game live.</strong> A simulation replays sales in real time and a traffic-light monitor flags stands drifting from the forecast in green, yellow or red.</li>
+<li><strong>Explains the drift.</strong> Claude Haiku classifies the likely cause and suggests a corrective action, with a rule-based fallback when no API key is available.</li>
+<li><strong>Learns after the game.</strong> A post-game report records what went right and wrong, and feeds future forecasts.</li></ol></section><section class="sec" id="crowds"><h2>Crowd archetypes</h2><p>Not every crowd buys the same things. Each game is classified from historical purchasing patterns into one of three archetypes, and each archetype has its own demand curve for every stand, item and time window.</p>
+<div class="tbl"><table><thead><tr><th>Archetype</th><th>Signature</th><th>Rule</th></tr></thead><tbody>
+<tr><td>Beer crowd</td><td>High alcohol share, bar-heavy</td><td>Beer is 25% or more of transactions</td></tr>
+<tr><td>Family</td><td>High food and non-alcoholic share</td><td>Beer under 19%</td></tr>
+<tr><td>Mixed</td><td>Balanced across categories</td><td>Everything in between</td></tr></tbody></table></div>
+<p>The forecast matches tonight's game to its archetype's profile, then scales it by expected attendance and adjusts for temperature.</p></section><section class="sec" id="valid"><h2>How I validated it</h2><p>A forecast nobody can check is a guess, so the model is tested on games it has never seen:</p>
+<ul><li><strong>Leave-one-out backtesting</strong> across 50+ game-day records: each game is held out, forecast from the others, and compared with what actually sold.</li>
+<li><strong>Bias correction</strong> with scikit-learn, trained on the backtest residuals, to pull systematic over- and under-forecasts back toward the truth.</li>
+<li>The result is a <strong>±15% median forecast error</strong>, which then drives per-stand stocking recommendations.</li></ul></section><section class="sec" id="live"><h2>Live simulation</h2><p>To show the system under pressure, the simulator replays a game at configurable speed and streams sales to the dashboard over WebSockets. Five scenarios each test a different failure mode:</p>
+<div class="tbl"><table><thead><tr><th>Scenario</th><th>What it tests</th></tr></thead><tbody>
+<tr><td><code>normal</code></td><td>A typical game: baseline forecast accuracy</td></tr>
+<tr><td><code>untagged_promo</code></td><td>A demand spike from a promotion nobody told the system about</td></tr>
+<tr><td><code>stand_redistribution</code></td><td>Traffic shifting between stands mid-game</td></tr>
+<tr><td><code>weather_surprise</code></td><td>A weather change that alters the demand mix</td></tr>
+<tr><td><code>playoff</code></td><td>A high-intensity playoff game</td></tr></tbody></table></div></section><section class="sec" id="role"><h2>My role</h2><p>We were a two-person team. <strong>I owned the back end, the forecasting model and the data pipeline</strong>: loading and enriching the transactions, building the crowd profiles, the forecast and prep-plan engines, validation, drift detection, the Claude integration and the real-time simulation. My teammate built the React front end.</p></section></div>
+</div></div>
+
+<section class="band next"><div class="wrap">
+  <div class="pn">
+    <a href="energy-rl.html"><small>Previous</small><strong>RL for energy dispatch</strong></a>
+    <a class="r" href="housing.html"><small>Next</small><strong>Rental Housing Analytics</strong></a>
+  </div>
+  <a class="back" href="../index.html#network">Back to the network</a>
+</div></section>
+
+<script type="application/json" id="net">{"layers": [[{"id": "pos", "t": "POS transactions", "k": "i", "s": "240K+ rows"}, {"id": "games", "t": "Game details", "k": "i", "s": "attendance, opponent"}], [{"id": "load", "t": "Loader", "k": "h", "s": "parse, normalise, cache"}, {"id": "enrich", "t": "Enricher", "k": "h", "s": "archetype, weather, promos"}], [{"id": "prof", "t": "Crowd profiles", "k": "h", "s": "archetype \u00d7 stand \u00d7 item"}, {"id": "fc", "t": "Forecast engine", "k": "h", "s": "profile match + scaling"}], [{"id": "prep", "t": "Prep plan", "k": "h", "s": "by perishability"}, {"id": "sim", "t": "Live simulation", "k": "h", "s": "WebSocket replay"}], [{"id": "drift", "t": "Drift detector", "k": "h", "s": "traffic light"}, {"id": "ai", "t": "Claude Haiku", "k": "h", "s": "explains the drift"}], [{"id": "rep", "t": "Post-game report", "k": "o"}, {"id": "dash", "t": "Live dashboard", "k": "o"}]], "edges": [["pos", "load"], ["games", "load"], ["games", "enrich"], ["load", "enrich"], ["load", "prof"], ["enrich", "prof"], ["prof", "fc"], ["enrich", "fc"], ["fc", "prep"], ["fc", "sim"], ["sim", "drift"], ["drift", "ai"], ["prep", "dash"], ["drift", "dash"], ["ai", "dash"], ["ai", "rep"], ["rep", "fc"]], "live": ["fc>sim", "sim>drift", "drift>ai", "ai>dash"]}</script>
+<script src="case.js"></script>
+</body>
+</html>

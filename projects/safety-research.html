@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Failure-mode similarity research · Yatin Danani</title>
+<meta name="description" content="Testing whether text embedding models capture semantic similarity between failure modes in safety-critical systems, using the assurance case for CERN&#x27;s Large Hadron Collider.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
+  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+
+<section class="band top"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">Projects</a> / Failure-mode similarity research</div>
+  <div class="kind">Research · Oct 2026 – present · UVic</div>
+  <h1>Do embedding models agree on which failures look alike?</h1>
+  
+  <p class="tag">Testing whether text embedding models capture semantic similarity between failure modes in safety-critical systems, using the assurance case for CERN&#x27;s Large Hadron Collider.</p>
+  <div class="links"><a class="btn" href="../index.html#projects">All projects</a></div>
+  <div class="stats"><div class="st"><b>500</b><span>nodes in the assurance case</span></div><div class="st"><b>106</b><span>defeaters extracted</span></div><div class="st"><b>190</b><span>pairwise comparisons</span></div><div class="st"><b>ρ 0.65–0.85</b><span>agreement between models</span></div></div>
+  <div class="stack" aria-label="Tools used"><span>Python</span><span>pandas</span><span>sentence-transformers</span><span>PyTorch</span><span>Graph parsing</span><span>Spearman correlation</span></div>
+</div></section>
+
+<section class="band arch"><div class="wrap">
+  <h2>How it's wired</h2>
+  <p class="lede">One sample of failure hypotheses goes through three different embedding models. If the models were interchangeable, their similarity scores would line up closely.</p>
+  <div class="netw" id="netw"><svg aria-hidden="true"></svg><div class="cols"></div></div>
+  <p class="nethint">Hover or tap a node to light up what it connects to.</p>
+</div></section>
+
+<div class="band body"><div class="wrap">
+  <nav class="toc" aria-label="On this page"><a href="#why">Why it matters</a><a href="#data">The data</a><a href="#method">Method</a><a href="#find">What I found</a></nav>
+  <div><section class="sec" id="why"><h2>Why it matters</h2><p>Safety-critical systems are argued safe through <strong>assurance cases</strong>: structured arguments that a system is acceptably safe, along with <strong>defeaters</strong>, the failure hypotheses that could undermine those arguments. Grouping similar failure modes helps engineers spot gaps and duplicated reasoning.</p>
+<p>Text embedding models promise to do that grouping automatically. That only holds up if the similarity they measure is real, and not an artefact of whichever model happened to be chosen.</p></section><section class="sec" id="data"><h2>The data</h2><p>I parsed a <strong>500-node assurance case for CERN's Large Hadron Collider</strong> from the Socrates tool, extracted its <strong>106 defeaters</strong>, and resolved the argument's graph structure to classify each defeater by the node it attacks.</p></section><section class="sec" id="method"><h2>Method</h2><ol class="steps">
+<li><strong>Sample.</strong> A reproducible stratified random sample of 20 defeaters gives 190 pairwise comparisons: a representative test set small enough for experts to code by hand.</li>
+<li><strong>Embed.</strong> Each defeater is embedded with three open-weight models.</li>
+<li><strong>Compare.</strong> Pairwise cosine similarity is computed for every pair under every model.</li>
+<li><strong>Measure agreement.</strong> Spearman rank correlation tests whether the models rank the same pairs as similar.</li></ol>
+<p>The pipeline is in Python with pandas, sentence-transformers and PyTorch.</p></section><section class="sec" id="find"><h2>What I found</h2><div class="call">Cross-model agreement was only moderate: <b>Spearman ρ = 0.65–0.85</b>.</div>
+<p>Three reasonable model choices give noticeably different answers about which failure modes are alike. In other words, <strong>the choice of embedding model materially affects similarity-based safety analyses</strong>, which is worth knowing before anyone relies on them. Expert similarity coding of the same 190 pairs is the next step, to see which model, if any, matches human judgement.</p>
+<p class="note">Ongoing research supervised by Prof. Simon Diemert at the University of Victoria.</p></section></div>
+</div></div>
+
+<section class="band next"><div class="wrap">
+  <div class="pn">
+    <a href="park-scene.html"><small>Previous</small><strong>3D Park Scene</strong></a>
+    <a class="r" href="energy-rl.html"><small>Next</small><strong>RL for energy dispatch</strong></a>
+  </div>
+  <a class="back" href="../index.html#network">Back to the network</a>
+</div></section>
+
+<script type="application/json" id="net">{"layers": [[{"id": "case", "t": "LHC assurance case", "k": "i", "s": "500 nodes, from Socrates"}], [{"id": "parse", "t": "Graph parser", "k": "h", "s": "resolve argument structure"}], [{"id": "def", "t": "106 defeaters", "k": "h", "s": "classified by node attacked"}], [{"id": "samp", "t": "Stratified sample", "k": "h", "s": "n = 20 \u2192 190 pairs"}], [{"id": "m1", "t": "Model A", "k": "h"}, {"id": "m2", "t": "Model B", "k": "h"}, {"id": "m3", "t": "Model C", "k": "h"}], [{"id": "cos", "t": "Cosine similarity", "k": "h", "s": "per model, per pair"}], [{"id": "rho", "t": "Cross-model agreement", "k": "o", "s": "Spearman \u03c1"}, {"id": "exp", "t": "Expert coding set", "k": "o"}]], "edges": [["case", "parse"], ["parse", "def"], ["def", "samp"], ["samp", "m1"], ["samp", "m2"], ["samp", "m3"], ["m1", "cos"], ["m2", "cos"], ["m3", "cos"], ["cos", "rho"], ["samp", "exp"]], "live": ["samp>m1", "samp>m2", "samp>m3", "m1>cos", "m2>cos", "m3>cos", "cos>rho"]}</script>
+<script src="case.js"></script>
+</body>
+</html>

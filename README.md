@@ -12,6 +12,10 @@ Personal portfolio for Yatin Danani, Combined Computer Science and Mathematics (
 - **Projects**: Puck Prep, Canadian Rental Housing Analytics, failure-mode similarity research, RL energy dispatch, ray tracer
 - **Skills** and **Contact**
 
+## Project write-ups
+
+`projects/` holds one page per project (Puck Prep, Rental Housing Analytics, Meeting Notetaker AI, Medical Clinic System, 3D Park Scene, failure-mode similarity research, RL energy dispatch). Each page shares `projects/case.css` and draws its architecture as an interactive network with `projects/case.js` from the JSON in the page.
+
 ## Stack
 
 A single static `index.html` (HTML, CSS, vanilla JS). The hero is a live canvas neural network, and the "Trace the network" section maps skills (inputs) to roles and projects (hidden layer) to results (outputs). Fonts: Space Grotesk and Inter from Google Fonts. No build step. It follows the system light/dark setting and is responsive down to 360px.

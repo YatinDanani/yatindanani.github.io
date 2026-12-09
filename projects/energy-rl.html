@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RL for energy dispatch · Yatin Danani</title>
+<meta name="description" content="A custom simulation of energy dispatch under uncertainty, and a Soft Actor-Critic agent trained to make decisions in it.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
+  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+
+<section class="band top"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">Projects</a> / RL for energy dispatch</div>
+  <div class="kind">Research · Feb – Jun 2026 · GAIDG Lab, UVic</div>
+  <h1>Reinforcement learning for stochastic energy dispatch</h1>
+  
+  <p class="tag">A custom simulation of energy dispatch under uncertainty, and a Soft Actor-Critic agent trained to make decisions in it.</p>
+  <div class="links"><a class="btn" href="../index.html#projects">All projects</a></div>
+  <div class="stats"><div class="st"><b>48</b><span>half-hour steps: a full day</span></div><div class="st"><b>200K</b><span>training timesteps</span></div><div class="st"><b>~315</b><span>mean reward at convergence</span></div><div class="st"><b>Nonlinear</b><span>cost model, not flat</span></div></div>
+  <div class="stack" aria-label="Tools used"><span>Python</span><span>Gymnasium</span><span>stable-baselines3</span><span>PyTorch</span><span>Soft Actor-Critic</span><span>Data validation</span></div>
+</div></section>
+
+<section class="band arch"><div class="wrap">
+  <h2>How it's wired</h2>
+  <p class="lede">Reinforcement learning is a loop, not a straight line: the agent acts, the environment answers with a cost, and the next observation closes the loop.</p>
+  <div class="netw" id="netw"><svg aria-hidden="true"></svg><div class="cols"></div></div>
+  <p class="nethint">Hover or tap a node to light up what it connects to.</p>
+</div></section>
+
+<div class="band body"><div class="wrap">
+  <nav class="toc" aria-label="On this page"><a href="#env">The environment</a><a href="#cost">Making costs realistic</a><a href="#train">Training the agent</a><a href="#rigour">Validation and reproducibility</a></nav>
+  <div><section class="sec" id="env"><h2>The environment</h2><p>I built a custom <strong>Gymnasium</strong> environment for stochastic energy dispatch. Each episode covers a full 24-hour day in <strong>48 half-hour steps</strong>, and real-world uncertainty is modelled with clipped Gaussian distributions, so the agent never sees the same day twice and every value stays within physical limits.</p></section><section class="sec" id="cost"><h2>Making costs realistic</h2><p>The first version used flat cost assumptions. I replaced them with <strong>nonlinear cost modelling</strong> and found and corrected inconsistencies in the underlying data, so the environment behaves more like the real system it represents. An agent is only as good as the world it learns in.</p></section><section class="sec" id="train"><h2>Training the agent</h2><ul><li>A <strong>Soft Actor-Critic</strong> agent with stable-baselines3 and PyTorch, trained for <strong>200K timesteps</strong> to convergence at a mean reward of about 315.</li>
+<li><strong>Quality checks</strong> on model outputs before any result was approved for downstream use.</li></ul></section><section class="sec" id="rigour"><h2>Validation and reproducibility</h2><ul><li>An <strong>automated validation pipeline</strong> checked generated datasets across all 48 intervals for accuracy and consistency before they were used in training.</li>
+<li>The full research workflow was written up as <strong>standardised, reproducible documentation</strong> so the team could reuse it.</li></ul></section></div>
+</div></div>
+
+<section class="band next"><div class="wrap">
+  <div class="pn">
+    <a href="safety-research.html"><small>Previous</small><strong>Failure-mode similarity research</strong></a>
+    <a class="r" href="puck-prep.html"><small>Next</small><strong>Puck Prep</strong></a>
+  </div>
+  <a class="back" href="../index.html#network">Back to the network</a>
+</div></section>
+
+<script type="application/json" id="net">{"layers": [[{"id": "unc", "t": "Uncertainty", "k": "i", "s": "clipped Gaussians"}], [{"id": "env", "t": "Gymnasium environment", "k": "h", "s": "48 half-hour steps"}], [{"id": "obs", "t": "Observation", "k": "h"}], [{"id": "agent", "t": "SAC agent", "k": "h", "s": "stable-baselines3, PyTorch"}], [{"id": "act", "t": "Dispatch action", "k": "h"}], [{"id": "cost", "t": "Nonlinear cost", "k": "o", "s": "becomes reward"}]], "edges": [["unc", "env"], ["env", "obs"], ["obs", "agent"], ["agent", "act"], ["act", "cost"], ["cost", "env"]], "live": ["env>obs", "obs>agent", "agent>act", "act>cost", "cost>env"]}</script>
+<script src="case.js"></script>
+</body>
+</html>

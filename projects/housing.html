@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rental Housing Analytics · Yatin Danani</title>
+<meta name="description" content="An end-to-end pipeline on real CMHC and Statistics Canada data: how tight is the rental market in 18 Canadian cities, and where are rents heading?">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="case.css">
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
+  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+</div></header>
+
+<section class="band top"><div class="wrap">
+  <div class="crumb"><a href="../index.html#projects">Projects</a> / Rental Housing Analytics</div>
+  <div class="kind">Personal project · Apr 2026</div>
+  <h1>Canadian Rental Housing Analytics</h1>
+  
+  <p class="tag">An end-to-end pipeline on real CMHC and Statistics Canada data: how tight is the rental market in 18 Canadian cities, and where are rents heading?</p>
+  <div class="links"><a class="btn p" href="https://github.com/YatinDanani/canadian-housing-analysis">Code on GitHub</a><a class="btn" href="https://cadhouseanalyze.vercel.app">Live dashboard</a><a class="btn" href="../index.html#projects">All projects</a></div>
+  <div class="stats"><div class="st"><b>18</b><span>metro areas (CMAs)</span></div><div class="st"><b>2</b><span>survey snapshots: Oct 2024 and Oct 2025</span></div><div class="st"><b>4-stage</b><span>CI/CD on every merge</span></div><div class="st"><b>Oct 2026</b><span>rent forecast with intervals</span></div></div>
+  <div class="stack" aria-label="Tools used"><span>Python</span><span>pandas</span><span>SQLAlchemy</span><span>PostgreSQL</span><span>XGBoost</span><span>scikit-learn</span><span>FastAPI</span><span>Next.js</span><span>TypeScript</span><span>Tailwind CSS</span><span>Recharts</span><span>Docker</span><span>GitHub Actions</span><span>GHCR</span><span>Railway</span><span>Vercel</span><span>pytest</span></div>
+</div></section>
+
+<section class="band arch"><div class="wrap">
+  <h2>How it's wired</h2>
+  <p class="lede">Each stage is its own script with its own tests, so any step can be rerun or swapped without touching the rest.</p>
+  <div class="netw" id="netw"><svg aria-hidden="true"></svg><div class="cols"></div></div>
+  <p class="nethint">Hover or tap a node to light up what it connects to.</p>
+</div></section>
+
+<div class="band body"><div class="wrap">
+  <nav class="toc" aria-label="On this page"><a href="#questions">Questions it answers</a><a href="#data">Data</a><a href="#model">Modelling honestly</a><a href="#ship">Shipping it</a></nav>
+  <div><section class="sec" id="questions"><h2>Questions it answers</h2><ol class="steps">
+<li>Which Canadian cities saw the fastest rent growth from October 2024 to October 2025?</li>
+<li>Do cities with lower vacancy show higher rent growth, and how strong is that relationship?</li>
+<li>Which cities are most and least affordable relative to each other?</li>
+<li>Which metro areas have the tightest rental markets (low vacancy plus high growth)?</li>
+<li>Which cities is the forecasting model least certain about, and why?</li></ol></section><section class="sec" id="data"><h2>Data</h2><p>I chose <strong>real government data over synthetic data</strong> so the results reflect how markets actually behave, mess included.</p>
+<div class="tbl"><table><thead><tr><th>Dataset</th><th>Source</th></tr></thead><tbody>
+<tr><td>Rental Market Report: vacancy rates, average rents and rental universe, per city</td><td>CMHC Housing Market Data</td></tr>
+<tr><td>Housing Price Index</td><td>Statistics Canada, Table 18-10-0205-01</td></tr>
+<tr><td>Median household income</td><td>Statistics Canada, Table 11-10-0190-01</td></tr></tbody></table></div>
+<p>The ingest step reads the relevant tables from each city's workbook, normalises them and writes a clean processed file. Feature engineering then builds vacancy rate, rent growth and market-tightness indicators, and loads everything into PostgreSQL.</p></section><section class="sec" id="model"><h2>Modelling honestly</h2><p>With only 18 cities, it is easy to build a model that looks great and generalises badly. Two choices guard against that:</p>
+<ul><li><strong>Leave-one-city-out cross-validation.</strong> Each city is held out in turn and predicted by a model that never saw it, which tests whether the model works on an unseen market, not just a memorised one.</li>
+<li><strong>Bootstrap prediction intervals</strong> built from those held-out residuals, so every October 2026 rent forecast comes with an honest range and the dashboard can show where the model is least sure.</li></ul></section><section class="sec" id="ship"><h2>Shipping it</h2><p>The pipeline is served through a FastAPI REST API to a Next.js and Recharts dashboard for exploring trends city by city.</p>
+<div class="tbl"><table><thead><tr><th>Endpoint</th><th>Returns</th></tr></thead><tbody>
+<tr><td><code>GET /health</code></td><td>Confirms the API is up and data is loaded</td></tr>
+<tr><td><code>GET /api/cities</code></td><td>All 18 metro areas</td></tr>
+<tr><td><code>GET /api/bedroom-types</code></td><td>Available unit types</td></tr>
+<tr><td><code>GET /api/features</code></td><td>The full feature set, with filters</td></tr>
+<tr><td><code>GET /api/forecasts</code></td><td>October 2026 predicted rents with confidence intervals</td></tr></tbody></table></div>
+<h3>Automated delivery</h3>
+<p>A containerised Docker stack and a 4-stage GitHub Actions pipeline run on every change: <strong>lint</strong> with ruff and <strong>test</strong> with pytest on every branch, then on <code>main</code> <strong>build</strong> the image and <strong>push</strong> it to GHCR, which triggers the deploy. Each pipeline stage (ingest, transform, load, model) has its own test file.</p></section></div>
+</div></div>
+
+<section class="band next"><div class="wrap">
+  <div class="pn">
+    <a href="puck-prep.html"><small>Previous</small><strong>Puck Prep</strong></a>
+    <a class="r" href="meeting-notetaker.html"><small>Next</small><strong>Meeting Notetaker AI</strong></a>
+  </div>
+  <a class="back" href="../index.html#network">Back to the network</a>
+</div></section>
+
+<script type="application/json" id="net">{"layers": [[{"id": "cmhc", "t": "CMHC Rental Market", "k": "i", "s": "per-city .xlsx"}, {"id": "sc", "t": "Statistics Canada", "k": "i", "s": "price index, income"}], [{"id": "ing", "t": "ingest.py", "k": "h", "s": "fetch, clean, normalise"}], [{"id": "tr", "t": "transform.py", "k": "h", "s": "vacancy, rent growth, tightness"}], [{"id": "db", "t": "PostgreSQL", "k": "h", "s": "via SQLAlchemy"}, {"id": "mod", "t": "model.py", "k": "h", "s": "XGBoost + bootstrap CIs"}], [{"id": "api", "t": "FastAPI", "k": "h", "s": "REST endpoints"}], [{"id": "ui", "t": "Next.js dashboard", "k": "o", "s": "Recharts, on Vercel"}]], "edges": [["cmhc", "ing"], ["sc", "ing"], ["ing", "tr"], ["tr", "db"], ["tr", "mod"], ["db", "mod"], ["mod", "api"], ["tr", "api"], ["api", "ui"]], "live": ["tr>mod", "mod>api", "api>ui"]}</script>
+<script src="case.js"></script>
+</body>
+</html>

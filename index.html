@@ -87,7 +87,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--slate);font-size:14px;font-weight:600}
 .legend span{display:flex;align-items:center;gap:8px}
 .legend i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
-.legend .h i{background:var(--ink)}.legend .o i{background:var(--fire);border-color:var(--fire)}
+.legend .lh i{background:var(--ink)}.legend .lo i{background:var(--fire);border-color:var(--fire)}
 .netbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:24px;margin-top:32px;align-items:start}
 .map{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:28px 22px}
 .map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
@@ -125,7 +125,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
 <section class="band netsec" id="network"><div class="wrap">
   <div class="nethead">
     <div><h2>Trace the network</h2><p class="lede">Each skill feeds the work that used it, and each piece of work produced a result. Pick any node to light up its path.</p></div>
-    <div class="legend"><span><i></i>Input: skill</span><span class="h"><i></i>Hidden: role or project</span><span class="o"><i></i>Output: result</span></div>
+    <div class="legend"><span><i></i>Input: skill</span><span class="lh"><i></i>Hidden: role or project</span><span class="lo"><i></i>Output: result</span></div>
   </div>
   <div class="netbox">
     <div class="map" id="map">
@@ -173,6 +173,7 @@ h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
 .o{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--fire) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--fire) 30%,var(--line))}
 .o b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--fireink);white-space:nowrap}
 .o span{display:block;font-size:13.5px;line-height:1.4;margin-top:3px}
+.wu{font-weight:700;color:var(--fireink);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
 details{margin-top:6px}
 summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;color:var(--fireink)}
 @media(max-width:1000px){.fwd{grid-template-columns:minmax(0,12rem) minmax(0,1fr)}.fout{grid-column:1/-1}.fwd>.fmid::after,.fwd>.fmid::before{display:none}.outs{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}}
@@ -239,6 +240,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
           <div class="o"><b>106</b><span>defeaters extracted and classified</span></div>
           <div class="o"><b>190</b><span>pairwise comparisons for expert coding</span></div>
           <div class="o"><b>ρ 0.65–0.85</b><span>cross-model agreement: only moderate</span></div>
+          <a class="wu" href="projects/safety-research.html">Read the research write-up →</a>
         </div></div>
       </div>
     </div></article>
@@ -261,6 +263,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
           <div class="o"><b>48</b><span>half-hour intervals per episode</span></div>
           <div class="o"><b>200K</b><span>training timesteps to convergence</span></div>
           <div class="o"><b>~315</b><span>mean reward at convergence</span></div>
+          <a class="wu" href="projects/energy-rl.html">Read the research write-up →</a>
         </div></div>
       </div>
     </div></article>
@@ -285,29 +288,48 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 .card.lead .k small,.card.lead .d{color:color-mix(in srgb,var(--bg) 65%,transparent)}
 .card.lead .tags span{background:transparent;border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
 .card.lead svg{position:absolute;right:-20px;top:-10px;width:240px;height:180px;opacity:.5}
+.card .cl2{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px}
+.card .cl2 a{margin-top:0}
+.card a.go{color:var(--fireink)}
+.card.lead a.go{color:var(--fire)}
+.card.smalls h3{margin-top:0}
+.minis{display:grid;gap:0;margin-top:6px}
+.mini{padding:14px 0;border-top:1px solid var(--line)}
+.mini:first-child{border-top:0}
+.mini strong{display:block;font:700 16px "Space Grotesk",sans-serif}
+.mini span{display:block;color:var(--slate);font-size:14.5px;margin-top:3px}
+.mini a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;margin-top:0}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.grid{grid-template-columns:1fr}.card.lead{grid-column:auto}.card.lead svg{display:none}}
 </style>
 <section class="band projects" id="projects"><div class="wrap">
   <h2>Projects</h2>
-  <p class="lede">Built end to end, from raw data to a deployed product.</p>
+  <p class="lede">Built end to end, from raw data to a deployed product. Each one has a full write-up with its architecture drawn as a network.</p>
   <div class="grid">
     <article class="card lead">
       <svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#ff4d3d" stroke-opacity=".5" fill="none"><path d="M30 40L120 30L210 60M30 40L120 90L210 60M30 140L120 90L210 130M30 140L120 150L210 130M30 90L120 30M30 90L120 150"/></g><g fill="#ff4d3d"><circle cx="30" cy="40" r="5"/><circle cx="30" cy="90" r="5"/><circle cx="30" cy="140" r="5"/><circle cx="120" cy="30" r="6"/><circle cx="120" cy="90" r="6"/><circle cx="120" cy="150" r="6"/><circle cx="210" cy="60" r="7"/><circle cx="210" cy="130" r="7"/></g></svg>
       <div class="k">±15%<small>median forecast error</small></div>
       <h3>Puck Prep: AI demand forecasting for the Victoria Royals</h3>
       <p class="d">Hackathon · Mar 2026</p>
-      <p class="b">A food and beverage forecasting pipeline over 240K+ point-of-sale transactions from 67 games, scaled by expected attendance and validated with leave-one-out cross-validation. It turns forecasts into per-stand stocking advice, classifies game-day crowds into archetypes, and streams demand changes live to a React dashboard over WebSockets, with Claude Haiku built in. I owned the back end, model and data pipeline on a two-person team.</p>
-      <div class="tags"><span>Python</span><span>Flask</span><span>Flask-SocketIO</span><span>React</span><span>Claude API</span></div>
-      <a href="https://github.com/YatinDanani/VIC_SAVE_PUCK">Code on GitHub</a>
+      <p class="b">Forecasts what fans will buy at each stand and in each period from 240K+ point-of-sale transactions across 67 games, then builds prep plans by perishability. During the game it replays sales live, flags drift with a traffic light, and has Claude Haiku explain why. I owned the back end, model and data pipeline on a two-person team.</p>
+      <div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask-SocketIO</span><span>React</span><span>Claude API</span></div>
+      <div class="cl2"><a class="go" href="projects/puck-prep.html">Read the case study</a><a href="https://github.com/YatinDanani/VIC_SAVE_PUCK">Code</a></div>
     </article>
     <article class="card">
       <div class="k">18<small>Canadian cities modelled</small></div>
       <h3>Canadian Rental Housing Analytics</h3>
       <p class="d">Apr 2026</p>
-      <p class="b">ETL on real CMHC and Statistics Canada data into PostgreSQL, an XGBoost model tested with leave-one-city-out validation and bootstrap intervals, served by FastAPI to a Next.js dashboard. A 4-stage CI/CD pipeline deploys to Railway on every merge.</p>
+      <p class="b">ETL on real CMHC and Statistics Canada data into PostgreSQL, an XGBoost model tested with leave-one-city-out validation and bootstrap intervals, served by FastAPI to a Next.js dashboard, with 4-stage CI/CD.</p>
       <div class="tags"><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>XGBoost</span><span>Docker</span></div>
-      <a href="https://github.com/YatinDanani/canadian-housing-analysis">Code on GitHub</a>
+      <div class="cl2"><a class="go" href="projects/housing.html">Read the case study</a><a href="https://github.com/YatinDanani/canadian-housing-analysis">Code</a><a href="https://cadhouseanalyze.vercel.app">Live</a></div>
+    </article>
+    <article class="card">
+      <div class="k">1st<small>place, Inspire Hackathon</small></div>
+      <h3>Meeting Notetaker AI</h3>
+      <p class="d">Hackathon · team of 5</p>
+      <p class="b">Real-time AI meeting notes synced with calendars through the Nylas API and webhooks, with live transcription streamed over Server-Sent Events and MongoDB-backed multi-user sessions.</p>
+      <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Nylas API</span></div>
+      <div class="cl2"><a class="go" href="projects/meeting-notetaker.html">Read the case study</a></div>
     </article>
     <article class="card">
       <div class="k">106<small>defeaters classified</small></div>
@@ -315,6 +337,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       <p class="d">Research · ongoing</p>
       <p class="b">Do embedding models agree on which safety failure modes are alike? Working from CERN's LHC assurance case, three models agree only moderately, so the choice of model shapes the analysis.</p>
       <div class="tags"><span>sentence-transformers</span><span>PyTorch</span><span>pandas</span></div>
+      <div class="cl2"><a class="go" href="projects/safety-research.html">Read the write-up</a></div>
     </article>
     <article class="card">
       <div class="k">200K<small>training timesteps</small></div>
@@ -322,14 +345,30 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       <p class="d">Research · 2026</p>
       <p class="b">A custom Gymnasium environment over a 24-hour horizon and a Soft Actor-Critic agent trained to convergence, with nonlinear cost modelling and automated data validation.</p>
       <div class="tags"><span>Gymnasium</span><span>stable-baselines3</span><span>SAC</span></div>
+      <div class="cl2"><a class="go" href="projects/energy-rl.html">Read the write-up</a></div>
     </article>
     <article class="card">
-      <div class="k">ADS<small>lighting and reflections</small></div>
-      <h3>Ray Tracer and 3D Renderer</h3>
-      <p class="d">CSC 305 · Computer graphics</p>
-      <p class="b">A Python ray tracer rendering ellipsoids with ambient-diffuse-specular lighting and reflections to PPM, plus rasterization, shading, texture mapping and camera transforms in OpenGL and GLSL.</p>
-      <div class="tags"><span>Python</span><span>OpenGL</span><span>GLSL</span></div>
-      <a href="https://github.com/YatinDanani/Computer-Graphics-3D-Park-Scene">Code on GitHub</a>
+      <div class="k">4<small>note categories predicted</small></div>
+      <h3>Medical Clinic System</h3>
+      <p class="d">Software engineering</p>
+      <p class="b">An MVC patient-records app with a PyQt6 GUI and a CLI. I added a TF-IDF and Naive Bayes layer that sorts each clinical note as it is written, with a confidence level.</p>
+      <div class="tags"><span>Python</span><span>PyQt6</span><span>scikit-learn</span></div>
+      <div class="cl2"><a class="go" href="projects/clinic-system.html">Read the case study</a><a href="https://github.com/YatinDanani/Medical-Clinic-System--">Code</a></div>
+    </article>
+    <article class="card">
+      <div class="k">0<small>3D libraries used</small></div>
+      <h3>3D Park Scene in raw WebGL2</h3>
+      <p class="d">Computer graphics</p>
+      <p class="b">A park at dusk with a walking dog, windmills and fireflies, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures.</p>
+      <div class="tags"><span>WebGL2</span><span>GLSL</span><span>JavaScript</span></div>
+      <div class="cl2"><a class="go" href="projects/park-scene.html">Read the case study</a><a href="https://github.com/YatinDanani/Computer-Graphics-3D-Park-Scene">Code</a></div>
+    </article>
+    <article class="card smalls">
+      <h3>Smaller builds</h3>
+      <div class="minis">
+        <div class="mini"><strong>Ray Tracer and 3D Renderer</strong><span>CSC 305 · A Python ray tracer with ambient-diffuse-specular lighting and reflections, plus rasterization, texture mapping and camera transforms in OpenGL and GLSL.</span></div>
+        <div class="mini"><strong>QR Code Generator</strong><span>A responsive web tool with input validation and cross-browser styling.</span><a href="https://webhome.csc.uvic.ca/~yatindanani/fullmarks.html">Live demo</a></div>
+      </div>
     </article>
   </div>
 </div></section>
@@ -478,24 +517,32 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 
   /* ---------- Traceable 3-layer network ---------- */
   const IN = [
-    ["py", "Python"], ["ts", "TypeScript"], ["react", "React / Next.js"], ["node", "Node.js / Express"],
-    ["fb", "Firebase"], ["gcp", "Google Cloud"], ["ci", "Docker / CI/CD"], ["sql", "PostgreSQL"],
+    ["py", "Python"], ["ts", "TypeScript"], ["web", "JavaScript / HTML / CSS"], ["react", "React / Next.js"], ["node", "Node.js / Express"],
+    ["fb", "Firebase"], ["gcp", "Google Cloud"], ["ci", "Docker / CI/CD"], ["sql", "PostgreSQL"], ["mongo", "MongoDB"],
     ["torch", "PyTorch"], ["ml", "XGBoost / scikit-learn"], ["rl", "Reinforcement learning"],
-    ["nlp", "Embeddings / NLP"], ["llm", "LLM APIs"], ["gl", "OpenGL / GLSL"]
+    ["nlp", "Embeddings / NLP"], ["llm", "LLM APIs"], ["gl", "OpenGL / WebGL2 / GLSL"], ["qt", "PyQt6"]
   ];
   const HID = [
-    { id: "psco", t: "PS&Co Data Lab", s: "Digital Analyst co-op", k: "Role · Sep 2026 – Present", ins: ["ts", "react", "node", "fb", "gcp", "ci"],
-      d: "One of three engineers shipping the Intelligence Hub. Built PDF export on Cloud Run, fixed a production-only failure, traced a survey encoding bug across stored data and shipped the fixes, and consolidated duplicated comparison logic.", href: "#experience" },
+    { id: "psco", t: "PS&Co Data Lab", s: "Digital Analyst co-op", k: "Role · Sep 2026 – Present", ins: ["ts", "web", "react", "node", "fb", "gcp", "ci"],
+      d: "One of three engineers shipping the Intelligence Hub. Built PDF export on Cloud Run, fixed a production-only failure, traced a survey encoding bug across stored data and shipped the fixes, and consolidated duplicated comparison logic.", href: "#experience", link: "See the role" },
     { id: "safe", t: "Safety Assurance RA", s: "UVic, with Prof. Diemert", k: "Research · Oct 2026 – Present", ins: ["py", "torch", "nlp"],
-      d: "Testing whether embedding models capture similarity between failure modes in safety-critical systems, using a 500-node assurance case for CERN's Large Hadron Collider.", href: "#experience" },
+      d: "Testing whether embedding models capture similarity between failure modes in safety-critical systems, using a 500-node assurance case for CERN's Large Hadron Collider.", href: "projects/safety-research.html", link: "Read the write-up" },
     { id: "gaidg", t: "GAIDG Lab RA", s: "Energy dispatch RL", k: "Research · Feb – Jun 2026", ins: ["py", "torch", "rl"],
-      d: "Built a custom Gymnasium environment for stochastic energy dispatch and trained a Soft Actor-Critic agent with stable-baselines3, with nonlinear cost modelling and automated data validation.", href: "#experience" },
-    { id: "puck", t: "Puck Prep", s: "Demand forecasting", k: "Project · Mar 2026", ins: ["py", "react", "llm"],
-      d: "Forecasts concession demand for Victoria Royals games from 240K+ point-of-sale transactions, streams live changes to a React dashboard over WebSockets, and uses Claude Haiku.", href: "https://github.com/YatinDanani/VIC_SAVE_PUCK", link: "Code on GitHub" },
+      d: "Built a custom Gymnasium environment for stochastic energy dispatch and trained a Soft Actor-Critic agent with stable-baselines3, with nonlinear cost modelling and automated data validation.", href: "projects/energy-rl.html", link: "Read the write-up" },
+    { id: "puck", t: "Puck Prep", s: "Demand forecasting", k: "Project · Mar 2026", ins: ["py", "ml", "react", "llm"],
+      d: "Forecasts concession demand for Victoria Royals games from 240K+ point-of-sale transactions, streams live changes to a React dashboard over WebSockets, and uses Claude Haiku to explain drift.", href: "projects/puck-prep.html", link: "Read the case study" },
     { id: "house", t: "Rental Housing Analytics", s: "ETL + ML platform", k: "Project · Apr 2026", ins: ["py", "sql", "ml", "react", "ts", "ci"],
-      d: "ETL on CMHC and Statistics Canada data, an XGBoost model validated city by city, a FastAPI back end and Next.js dashboard, deployed by a 4-stage CI/CD pipeline.", href: "https://github.com/YatinDanani/canadian-housing-analysis", link: "Code on GitHub" },
+      d: "ETL on CMHC and Statistics Canada data, an XGBoost model validated city by city, a FastAPI back end and Next.js dashboard, deployed by a 4-stage CI/CD pipeline.", href: "projects/housing.html", link: "Read the case study" },
+    { id: "meet", t: "Meeting Notetaker AI", s: "1st place hackathon", k: "Project · Inspire Hackathon", ins: ["react", "node", "mongo", "web"],
+      d: "Real-time AI meeting notes synced with calendars through the Nylas API and webhooks, streaming live transcription over Server-Sent Events. Built by a team of five.", href: "projects/meeting-notetaker.html", link: "Read the case study" },
+    { id: "clinic", t: "Medical Clinic System", s: "Note classifier", k: "Project · Software engineering", ins: ["py", "ml", "qt"],
+      d: "An MVC patient-records app with a PyQt6 GUI and CLI, plus a TF-IDF and Naive Bayes layer that sorts clinical notes into four categories with a confidence level.", href: "projects/clinic-system.html", link: "Read the case study" },
+    { id: "park", t: "3D Park Scene", s: "Raw WebGL2", k: "Project · Computer graphics", ins: ["gl", "web"],
+      d: "A park scene with hierarchical models, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures, built without any 3D library.", href: "projects/park-scene.html", link: "Read the case study" },
     { id: "ray", t: "Ray Tracer", s: "CSC 305 graphics", k: "Project · Coursework", ins: ["py", "gl"],
-      d: "A Python ray tracer with ambient-diffuse-specular lighting and reflections, plus rasterization, texture mapping and camera transforms in OpenGL and GLSL.", href: "https://github.com/YatinDanani/Computer-Graphics-3D-Park-Scene", link: "Code on GitHub" }
+      d: "A Python ray tracer with ambient-diffuse-specular lighting and reflections, plus rasterization, texture mapping and camera transforms in OpenGL and GLSL.", href: "#projects", link: "See it in projects" },
+    { id: "qr", t: "QR Code Generator", s: "Web tool", k: "Project · Web", ins: ["web"],
+      d: "A responsive web app for generating QR codes, with input validation and cross-browser styling.", href: "https://webhome.csc.uvic.ca/~yatindanani/fullmarks.html", link: "Open the live tool" }
   ];
   const OUT = [
     ["o1", "71/299 corrupted schemas found and fixed", "psco"],
@@ -504,7 +551,11 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
     ["o4", "~315 mean reward at convergence", "gaidg"],
     ["o5", "±15% median forecast error", "puck"],
     ["o6", "Validated across 18 cities", "house"],
-    ["o7", "Reflective scenes rendered", "ray"]
+    ["o8", "1st place, Inspire Hackathon", "meet"],
+    ["o9", "Notes sorted into 4 categories", "clinic"],
+    ["o10", "Real-time day-to-night scene", "park"],
+    ["o7", "Reflective scenes rendered", "ray"],
+    ["o11", "Live QR code tool", "qr"]
   ];
   const label = Object.fromEntries([...IN.map(([i, l]) => [i, l]), ...HID.map(h => [h.id, h.t]), ...OUT.map(([i, l]) => [i, l])]);
   const btn = (id, html, cls = "") => `<button class="n ${cls}" type="button" data-id="${id}">${html}</button>`;
@@ -559,7 +610,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       panel.innerHTML = `<div class="k">${o ? "Output · " + o[1] : hh.k}</div><h3>${hh.t}</h3><p class="meta">${hh.s}</p><p>${hh.d}</p>
         <div class="chips">${hh.ins.map(i => `<span>${label[i]}</span>`).join("")}</div>
         <p class="meta" style="margin-top:14px">Results: ${outs.join(" · ")}</p>
-        <a href="${hh.href}">${hh.link || "Read more"}</a>`;
+        <a href="${hh.href}">${hh.link || "Read more"} →</a>`;
     } else {
       const used = HID.filter(x => x.ins.includes(id));
       panel.innerHTML = `<div class="k">Input</div><h3>${label[id]}</h3><p class="meta">Feeds ${used.length} ${used.length === 1 ? "unit" : "units"} in the hidden layer</p>
@@ -578,18 +629,19 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 
   /* ---------- Every input: weighted skill nodes ---------- */
   const WK = {
-    P: ["PS&Co Data Lab", "#experience"], S: ["Safety Assurance research", "#experience"], G: ["GAIDG Lab RL", "#experience"],
-    K: ["Puck Prep", "#projects"], H: ["Rental Housing Analytics", "#projects"], R: ["Ray Tracer", "#projects"]
+    P: ["PS&Co Data Lab", "#experience"], S: ["Safety Assurance research", "projects/safety-research.html"], G: ["GAIDG Lab RL", "projects/energy-rl.html"],
+    K: ["Puck Prep", "projects/puck-prep.html"], H: ["Rental Housing Analytics", "projects/housing.html"], M: ["Meeting Notetaker AI", "projects/meeting-notetaker.html"],
+    C: ["Medical Clinic System", "projects/clinic-system.html"], W: ["3D Park Scene", "projects/park-scene.html"], R: ["Ray Tracer", "#projects"], Q: ["QR Code Generator", "#projects"]
   };
   const SK = [
-    ["Languages", [["Python","SGKHR"],["TypeScript","P"],["JavaScript","P"],["SQL","H"],["GLSL","R"],["Java",""],["R",""],["HTML5","P"],["CSS","P"]]],
-    ["Frontend", [["React","PK"],["Next.js","H"],["Recharts","H"],["Tailwind CSS",""],["Vite",""],["Highcharts",""]]],
-    ["Backend", [["Node.js","P"],["Express","P"],["REST APIs","PH"],["FastAPI","H"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["SQLAlchemy","H"],["Flask-Limiter",""],["bcrypt",""]]],
-    ["ML and data", [["PyTorch","SG"],["Gymnasium","G"],["stable-baselines3","G"],["sentence-transformers","S"],["pandas","S"],["XGBoost","H"],["Claude API","K"],["scikit-learn",""],["NumPy",""],["Matplotlib",""],["RAG pipelines",""],["OpenAI API",""]]],
-    ["Cloud and DevOps", [["GitHub Actions","PH"],["CI/CD","PH"],["Google Cloud Run","P"],["Cloud Storage","P"],["IAM","P"],["gcloud CLI","P"],["Docker","H"],["GHCR","H"],["Railway","H"],["Cloud Logging",""]]],
-    ["Databases and auth", [["Firebase Auth","P"],["Firestore","P"],["Firebase Admin SDK","P"],["Firebase Storage","P"],["PostgreSQL","H"],["MongoDB",""]]],
-    ["Tools", [["Git","P"],["GitHub code review","P"],["Gotenberg","P"],["OpenGL","R"]]],
-    ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","P"],["Cross-functional collaboration","P"],["Technical communication","P"]]]
+    ["Languages", [["Python","SGKHCR"],["TypeScript","PH"],["JavaScript","PMWQ"],["SQL","H"],["GLSL","RW"],["HTML5","PQ"],["CSS","PQ"],["Java",""],["R",""]]],
+    ["Frontend", [["React","PKM"],["Next.js","H"],["Recharts","HK"],["Tailwind CSS","H"],["Vite","K"],["WebGL2","W"],["Highcharts",""]]],
+    ["Backend", [["Node.js","PM"],["Express","PM"],["REST APIs","PHM"],["FastAPI","HK"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["Server-Sent Events","M"],["SQLAlchemy","H"],["Nylas API","M"],["Flask-Limiter",""],["bcrypt",""]]],
+    ["ML and data", [["PyTorch","SG"],["scikit-learn","KC"],["pandas","SKH"],["NumPy","K"],["Gymnasium","G"],["stable-baselines3","G"],["sentence-transformers","S"],["XGBoost","H"],["Claude API","K"],["Matplotlib",""],["RAG pipelines",""],["OpenAI API",""]]],
+    ["Cloud and DevOps", [["GitHub Actions","PH"],["CI/CD","PH"],["Docker","H"],["Google Cloud Run","P"],["Cloud Storage","P"],["IAM","P"],["gcloud CLI","P"],["GHCR","H"],["Railway","H"],["Cloud Logging",""]]],
+    ["Databases and auth", [["PostgreSQL","H"],["MongoDB","M"],["Firebase Auth","P"],["Firestore","P"],["Firebase Admin SDK","P"],["Firebase Storage","P"]]],
+    ["Tools", [["Git","PMC"],["GitHub code review","P"],["Gotenberg","P"],["PyQt6","C"],["OpenGL","R"]]],
+    ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","PM"],["Cross-functional collaboration","PM"],["Technical communication","P"]]]
   ];
   const clus = document.getElementById("clus"), read = document.getElementById("read");
   clus.innerHTML = SK.map(([h, xs]) =>
