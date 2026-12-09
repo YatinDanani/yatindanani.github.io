@@ -13,7 +13,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
-  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <nav aria-label="Site"><a href="../index.html#inputs">Inputs</a><a href="../index.html#hidden">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#outputs">Results</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 
 <section class="band top"><div class="wrap">
@@ -67,7 +67,7 @@
     <a href="energy-rl.html"><small>Previous</small><strong>RL for energy dispatch</strong></a>
     <a class="r" href="housing.html"><small>Next</small><strong>Rental Housing Analytics</strong></a>
   </div>
-  <a class="back" href="../index.html#network">Back to the network</a>
+  <a class="back" href="../index.html#top">Back to the network</a>
 </div></section>
 
 <script type="application/json" id="net">{"layers": [[{"id": "pos", "t": "POS transactions", "k": "i", "s": "240K+ rows"}, {"id": "games", "t": "Game details", "k": "i", "s": "attendance, opponent"}], [{"id": "load", "t": "Loader", "k": "h", "s": "parse, normalise, cache"}, {"id": "enrich", "t": "Enricher", "k": "h", "s": "archetype, weather, promos"}], [{"id": "prof", "t": "Crowd profiles", "k": "h", "s": "archetype \u00d7 stand \u00d7 item"}, {"id": "fc", "t": "Forecast engine", "k": "h", "s": "profile match + scaling"}], [{"id": "prep", "t": "Prep plan", "k": "h", "s": "by perishability"}, {"id": "sim", "t": "Live simulation", "k": "h", "s": "WebSocket replay"}], [{"id": "drift", "t": "Drift detector", "k": "h", "s": "traffic light"}, {"id": "ai", "t": "Claude Haiku", "k": "h", "s": "explains the drift"}], [{"id": "rep", "t": "Post-game report", "k": "o"}, {"id": "dash", "t": "Live dashboard", "k": "o"}]], "edges": [["pos", "load"], ["games", "load"], ["games", "enrich"], ["load", "enrich"], ["load", "prof"], ["enrich", "prof"], ["prof", "fc"], ["enrich", "fc"], ["fc", "prep"], ["fc", "sim"], ["sim", "drift"], ["drift", "ai"], ["prep", "dash"], ["drift", "dash"], ["ai", "dash"], ["ai", "rep"], ["rep", "fc"]], "live": ["fc>sim", "sim>drift", "drift>ai", "ai>dash"]}</script>

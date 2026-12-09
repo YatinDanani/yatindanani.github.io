@@ -4,638 +4,609 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Yatin Danani</title>
-<meta name="description" content="Yatin Danani: Computer Science and Mathematics student at the University of Victoria. Full-stack, cloud, and ML work.">
+<meta name="description" content="Yatin Danani: Computer Science and Mathematics student at the University of Victoria. Full-stack, cloud, and ML work, shown as a neural network you can explore.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: an engineer explaining his own network, precise and a little playful.
-   IDEA: the portfolio is a neural network: skills are inputs, roles and projects are hidden units, results are outputs.
-   PICTURE: a live feed-forward network in the hero with signals firing node to node; an interactive 3-layer map you can trace.
-   COLOUR and TYPE: white ground, ink nodes, one coral "firing" colour #ff4d3d; same idea at night on #0e1116. Space Grotesk + Inter.
-   LAYOUT: full-bleed hero network, the traceable network map, then layer-by-layer detail and an output node for contact. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1116);--ink:light-dark(#0e1116,#eef0f3);--slate:light-dark(#5b6472,#98a2b0);--line:light-dark(#e2e5ea,#252b34);--soft:light-dark(#f5f6f8,#141921);--fire:#ff4d3d;--fireink:light-dark(#d92f20,#ff6b5d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* VOICE: confident, a little cinematic; every number is real.
+   IDEA: the site is a neural network being trained: scrolling is a forward pass from skills (inputs) through work (hidden) to results (outputs).
+   PICTURE: a glowing 3D network fixed behind the page that you can spin; the camera flies to each layer as you scroll, and a training readout converges.
+   COLOUR and TYPE: night only. Ink #06070b, glass panels, white neurons, coral #ff4d3d for firing signals. Space Grotesk + Inter.
+   LAYOUT: content in a left column over the network; the focused layer sits to the right. On phones the network becomes a dimmed backdrop. */
+:root{color-scheme:dark;--bg:#06070b;--ink:#eef0f4;--slate:#9aa3b2;--line:rgba(255,255,255,.09);--glass:rgba(12,14,20,.68);--fire:#ff4d3d;--fire2:#ff8a7a}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:20px;background:var(--bg)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0;letter-spacing:-.02em}
-h2{font-size:clamp(30px,3.6vw,44px);font-weight:700}
-.wrap{max-width:1240px;margin:0 auto}
-.band{padding:clamp(44px,6vw,92px) max(5vw,16px)}
-.lede{color:var(--slate);max-width:62ch;margin:12px 0 0;font-size:17px}
-.probe{position:absolute;width:0;height:0;overflow:hidden}
-:focus-visible{outline:3px solid var(--fire);outline-offset:3px}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;line-height:1.04;text-wrap:balance;margin:0;letter-spacing:-.025em}
+:focus-visible{outline:2px solid var(--fire);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<i class="probe" id="pInk" style="color:var(--ink)"></i><i class="probe" id="pLine" style="color:var(--line)"></i><i class="probe" id="pBg" style="color:var(--bg)"></i>
 
 <style>
-.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+#gl{position:fixed;inset:0;width:100vw;height:100vh;display:block;z-index:0;cursor:grab;touch-action:pan-y}
+#gl.drag{cursor:grabbing}
+.fallback{position:fixed;inset:0;z-index:0;background:radial-gradient(60% 50% at 70% 40%,rgba(255,77,61,.18),transparent 70%),radial-gradient(40% 40% at 30% 70%,rgba(120,140,255,.08),transparent 70%)}
+#labels{position:fixed;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.lb{position:absolute;left:0;top:0;font:600 12.5px/1.2 Inter,sans-serif;color:#fff;white-space:nowrap;padding:3px 8px;border-radius:999px;background:rgba(6,7,11,.72);border:1px solid rgba(255,255,255,.14);opacity:0;transition:opacity .25s}
+.lb.on{opacity:1}
+.lb.fire{border-color:rgba(255,77,61,.6);color:var(--fire2)}
+main{position:relative;z-index:2;pointer-events:none}
+main .pe{pointer-events:auto}
+@media(max-width:900px){#gl{opacity:.5}#labels{display:none}}
+</style>
+<canvas id="gl" aria-hidden="true"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<style>
+.nav{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:14px max(4vw,16px);background:rgba(6,7,11,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .mark{font:700 17px "Space Grotesk",sans-serif;text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:10px}
-.mark i{width:12px;height:12px;border-radius:50%;background:var(--fire);box-shadow:0 0 0 4px color-mix(in srgb,var(--fire) 25%,transparent)}
-.nav nav{display:flex;flex-wrap:wrap;gap:4px 20px}
-.nav nav a{text-decoration:none;color:var(--slate);font-weight:600;font-size:15px;padding:8px 0}
-.nav nav a:hover{color:var(--ink)}
+.mark i{width:11px;height:11px;border-radius:50%;background:var(--fire);box-shadow:0 0 14px var(--fire)}
+.nav nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.nav nav a{text-decoration:none;color:var(--slate);font-weight:600;font-size:14.5px;padding:8px 0}
+.nav nav a:hover,.nav nav a.cur{color:var(--ink)}
+.hud{position:fixed;right:max(3vw,14px);bottom:18px;z-index:5;width:250px;padding:12px 14px;border-radius:16px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);font:600 13px/1.35 "Space Grotesk",sans-serif;font-variant-numeric:tabular-nums}
+.hud .st{color:var(--fire2);display:flex;align-items:center;gap:7px}
+.hud .st i{width:7px;height:7px;border-radius:50%;background:var(--fire);box-shadow:0 0 10px var(--fire);flex:none}
+.hud .row{display:flex;justify-content:space-between;color:var(--slate);margin-top:6px}
+.hud .row b{color:var(--ink)}
+.hud canvas{display:block;width:100%;height:40px;margin-top:8px}
+@media(max-width:640px){.nav nav{display:none}.hud{width:auto;left:12px;right:12px;bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) 90px;gap:0 12px;align-items:center;padding:8px 12px}.hud canvas{height:30px;margin:0;grid-row:1/3;grid-column:2}.hud .row{margin-top:2px;gap:12px;justify-content:flex-start}}
 </style>
-<header class="nav"><div class="wrap">
+<header class="nav pe">
   <a class="mark" href="#top"><i aria-hidden="true"></i>Yatin Danani</a>
-  <nav aria-label="Sections"><a href="#network">Network</a><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#skills">Inputs</a><a href="#contact">Contact</a></nav>
-</div></header>
+  <nav aria-label="Sections"><a href="#inputs">Inputs</a><a href="#hidden">Experience</a><a href="#projects">Projects</a><a href="#outputs">Results</a><a href="#contact">Contact</a></nav>
+</header>
+<aside class="hud" aria-label="Training progress">
+  <div class="st"><i></i><span id="hStage">Initialising weights</span></div>
+  <div class="row"><span>Epoch <b id="hEp">000</b>/100</span><span>Loss <b id="hLoss">2.300</b></span></div>
+  <canvas id="hSpark" aria-hidden="true"></canvas>
+</aside>
+
+<main>
 
 <style>
-.hero{position:relative;min-height:min(88vh,760px);display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero .wrap{position:relative;width:100%;padding:clamp(48px,7vw,96px) max(5vw,16px);pointer-events:none}
-.hero .copy{max-width:560px;pointer-events:auto}
-.hero h1{font-size:clamp(48px,7.4vw,96px);font-weight:700;letter-spacing:-.04em}
-.hero .role{font-size:clamp(18px,1.9vw,22px);font-weight:600;margin:22px 0 0;max-width:30ch}
-.hero .lede{background:color-mix(in srgb,var(--bg) 70%,transparent)}
-.now{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
-.now li{display:flex;gap:12px;align-items:baseline}
-.now b{width:10px;height:10px;border-radius:50%;background:var(--fire);flex:none;animation:pulse 2s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--fire) 50%,transparent)}50%{box-shadow:0 0 0 7px transparent}}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--ink);background:var(--bg)}
-.btn.p{background:var(--ink);color:var(--bg)}
+.col{width:min(600px,100%);padding:0 max(4vw,16px);margin-left:max(4vw,0px)}
+@media(max-width:900px){.col{width:100%;margin:0 auto;max-width:640px}}
+.hero{min-height:100vh;display:flex;align-items:center;padding:100px 0 130px}
+.hero h1{font-size:clamp(56px,9vw,124px);font-weight:700;letter-spacing:-.05em;line-height:.92}
+.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.85)}
+.role{font-size:clamp(19px,2vw,23px);font-weight:500;margin:26px 0 0;max-width:30ch}
+.role b{color:var(--fire2);font-weight:600}
+.meta{color:var(--slate);margin:14px 0 0;max-width:46ch}
+.now{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:8px}
+.now li{display:flex;gap:12px;align-items:baseline;font-size:15.5px}
+.now li::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--fire);flex:none;box-shadow:0 0 12px var(--fire);transform:translateY(-1px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1.5px solid rgba(255,255,255,.3);background:rgba(6,7,11,.5);backdrop-filter:blur(8px)}
+.btn.p{background:var(--fire);border-color:var(--fire);color:#fff;box-shadow:0 0 30px rgba(255,77,61,.45)}
 .btn:hover{transform:translateY(-1px)}
-.hint{position:absolute;right:max(5vw,16px);bottom:18px;font-size:13px;color:var(--slate)}
-@media(max-width:760px){.hero{min-height:auto}.hero .copy{background:color-mix(in srgb,var(--bg) 80%,transparent);border-radius:20px;padding:4px}.hint{display:none}}
+.hint{margin-top:28px;color:var(--slate);font-size:14px;max-width:46ch}
 </style>
-<section class="hero" id="top">
-  <canvas id="hnet" aria-hidden="true"></canvas>
-  <div class="wrap"><div class="copy">
-    <h1>Yatin Danani</h1>
-    <p class="role">I connect data, cloud back ends and machine learning into systems that ship.</p>
-    <p class="lede">Combined Computer Science and Mathematics (Co-op) at the University of Victoria, graduating April 2029. Victoria, BC.</p>
-    <ul class="now">
-      <li><b aria-hidden="true"></b><span><strong>Digital Analyst (Co-op)</strong>, PS&amp;Co Data Lab</span></li>
-      <li><b aria-hidden="true"></b><span><strong>Research Assistant</strong>, Safety Assurance &amp; NLP, UVic</span></li>
-    </ul>
-    <div class="cta"><a class="btn p" href="#network">Trace my network</a><a class="btn" href="mailto:yatindanani2520@gmail.com">Get in touch</a></div>
-  </div></div>
-  <span class="hint">Move your cursor over the network to fire neurons</span>
-</section>
-
-<style>
-.netsec{background:var(--soft);border-bottom:1px solid var(--line)}
-.nethead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
-.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--slate);font-size:14px;font-weight:600}
-.legend span{display:flex;align-items:center;gap:8px}
-.legend i{width:10px;height:10px;border-radius:50%;border:2px solid var(--ink)}
-.legend .lh i{background:var(--ink)}.legend .lo i{background:var(--fire);border-color:var(--fire)}
-.netbox{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,22rem);gap:24px;margin-top:32px;align-items:start}
-.map{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:28px 22px}
-.map svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
-.layers{position:relative;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(40px,7vw,96px)}
-.layer h3{font:600 13px Inter,sans-serif;color:var(--slate);letter-spacing:0;margin:0 0 12px}
-.col{display:flex;flex-direction:column;gap:7px}
-.n{position:relative;display:flex;align-items:center;gap:9px;width:100%;min-height:36px;padding:5px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px/1.25 Inter,sans-serif;text-align:left;cursor:pointer;transition:opacity .25s,border-color .25s,background .25s,transform .2s}
-.n::before{content:"";width:10px;height:10px;border-radius:50%;flex:none;border:2px solid var(--ink);background:var(--bg)}
-.hid .n{min-height:52px;border-radius:16px;padding:8px 14px;font-size:15px}
-.hid .n::before{background:var(--ink);width:12px;height:12px}
-.n small{display:block;font-weight:500;color:var(--slate);font-size:12.5px}
-.out .n::before{background:var(--fire);border-color:var(--fire)}
-.out .n{font-size:13.5px}
-.n:hover{transform:translateX(2px)}
-.edge{fill:none;stroke:var(--ink);stroke-opacity:.09;stroke-width:1.2;transition:stroke-opacity .25s,stroke .25s}
-.map.focus .n{color:color-mix(in srgb,var(--slate) 55%,var(--bg))}.map.focus .n small{color:inherit}.map.focus .n::before{opacity:.35}
-.map.focus .n.on{color:var(--ink);border-color:var(--fire)}.map.focus .n.on small{color:var(--slate)}.map.focus .n.on::before{opacity:1}
-.map.focus .n.on.sel{background:color-mix(in srgb,var(--fire) 12%,var(--bg))}
-.map.focus .n.on::before{border-color:var(--fire)}
-.map.focus .edge{stroke-opacity:.04}
-.map.focus .edge.on{stroke:var(--fire);stroke-opacity:.9;stroke-width:1.8;stroke-dasharray:6 8;animation:flow 1s linear infinite}
-@keyframes flow{to{stroke-dashoffset:-14}}
-.panel{position:sticky;top:88px;background:var(--bg);border:1px solid var(--line);border-radius:24px;padding:24px;min-height:280px}
-.panel .k{font:600 13px Inter,sans-serif;color:var(--fireink)}
-.panel h3{font-size:24px;margin-top:8px}
-.panel .meta{color:var(--slate);font-weight:600;font-size:14px;margin:6px 0 0}
-.panel p{margin:12px 0 0}
-.panel .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.chips span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.panel a{font-weight:700;display:inline-flex;min-height:44px;align-items:center;text-underline-offset:4px}
-@media(max-width:1020px){.netbox{grid-template-columns:1fr}.panel{position:static;min-height:0}}
-@media(max-width:720px){.layers{grid-template-columns:1fr;gap:44px}.inp .col{flex-direction:row;flex-wrap:wrap}.inp .n{width:auto}.hid .col,.out .col{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.map{padding:22px 14px}}
-@media(max-width:420px){.hid .col,.out .col{grid-template-columns:1fr}}
-</style>
-<section class="band netsec" id="network"><div class="wrap">
-  <div class="nethead">
-    <div><h2>Trace the network</h2><p class="lede">Each skill feeds the work that used it, and each piece of work produced a result. Pick any node to light up its path.</p></div>
-    <div class="legend"><span><i></i>Input: skill</span><span class="lh"><i></i>Hidden: role or project</span><span class="lo"><i></i>Output: result</span></div>
-  </div>
-  <div class="netbox">
-    <div class="map" id="map">
-      <svg id="edges" aria-hidden="true"></svg>
-      <div class="layers">
-        <div class="layer inp"><h3>Input layer</h3><div class="col" id="Lin"></div></div>
-        <div class="layer hid"><h3>Hidden layer</h3><div class="col" id="Lhid"></div></div>
-        <div class="layer out"><h3>Output layer</h3><div class="col" id="Lout"></div></div>
-      </div>
-    </div>
-    <aside class="panel" id="panel" aria-live="polite"></aside>
-  </div>
+<section class="hero" id="top" data-stage="hero"><div class="col pe">
+  <h1>Yatin<span>Danani</span></h1>
+  <p class="role">I connect <b>data</b>, <b>cloud back ends</b> and <b>machine learning</b> into systems that ship.</p>
+  <p class="meta">Combined Computer Science and Mathematics (Co-op), University of Victoria. Graduating April 2029. Victoria, BC.</p>
+  <ul class="now">
+    <li><span><strong>Digital Analyst (Co-op)</strong> · PS&amp;Co Data Lab</span></li>
+    <li><span><strong>Research Assistant</strong> · Safety Assurance &amp; NLP, UVic</span></li>
+  </ul>
+  <div class="cta"><a class="btn p" href="#inputs">Run the forward pass ↓</a><a class="btn" href="#contact">Get in touch</a></div>
+  <p class="hint">This is my work as a neural network. Drag to spin it, hover a neuron to see what it is, and scroll to train it.</p>
 </div></section>
 
 <style>
-.xhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
-.flowkey{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--slate);font-size:14px;font-weight:600}
-.flowkey i{width:26px;height:2px;background:repeating-linear-gradient(90deg,var(--fire) 0 5px,transparent 5px 9px)}
-.xp{margin-top:40px;position:relative;display:grid;gap:28px}
-.xp::before{content:"";position:absolute;left:11px;top:24px;bottom:24px;width:2px;background:linear-gradient(var(--fire),var(--line))}
-.job{position:relative;padding-left:48px}
-.job::before{content:"";position:absolute;left:2px;top:22px;width:20px;height:20px;border-radius:50%;background:var(--bg);border:3px solid var(--fire)}
-.job.act::before{background:var(--fire);animation:pulse 2s infinite}
-.jcard{background:var(--bg);border:1px solid var(--line);border-radius:24px;overflow:hidden}
-.jh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;padding:22px 26px;border-bottom:1px solid var(--line);background:var(--soft)}
-.jh h3{font-size:clamp(21px,2.2vw,26px)}
-.org{color:var(--slate);margin:6px 0 0;font-weight:600}
-.when{text-align:right;color:var(--slate);font-weight:600;font-size:14px;white-space:nowrap}
-.when small{display:block;font-weight:500}
-.live{display:inline-flex;align-items:center;gap:6px;color:var(--fireink);font-weight:700;font-size:13px;margin-bottom:4px}
-.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--fire)}
-.fwd{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,15rem);gap:44px;padding:26px}
-.fwd>div{position:relative}
-.fwd h4{font:600 13px Inter,sans-serif;color:var(--slate);margin:0 0 12px}
-.fwd>div:not(:last-child)::after{content:"";position:absolute;top:50%;right:-36px;width:28px;height:2px;background:repeating-linear-gradient(90deg,var(--fire) 0 5px,transparent 5px 9px);background-size:18px 2px;animation:dash 1s linear infinite}
-.fwd>div:not(:last-child)::before{content:"";position:absolute;top:calc(50% - 4px);right:-41px;border:5px solid transparent;border-left:7px solid var(--fire);border-right:0}
-@keyframes dash{to{background-position:18px 0}}
-.ins{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.ins li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:5px 11px;border:1.5px solid var(--line);border-radius:999px}
-.ins li::before{content:"";width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);flex:none}
-.did{margin:0;padding-left:1.1em}
-.did li{margin:0 0 9px}
-.did li::marker{color:var(--fire)}
-.outs{display:grid;gap:10px}
-.o{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--fire) 8%,var(--bg));border:1px solid color-mix(in srgb,var(--fire) 30%,var(--line))}
-.o b{display:block;font:700 26px/1.1 "Space Grotesk",sans-serif;letter-spacing:-.02em;color:var(--fireink);white-space:nowrap}
-.o span{display:block;font-size:13.5px;line-height:1.4;margin-top:3px}
-.wu{font-weight:700;color:var(--fireink);min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
-details{margin-top:6px}
-summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align-items:center;color:var(--fireink)}
-@media(max-width:1000px){.fwd{grid-template-columns:minmax(0,12rem) minmax(0,1fr)}.fout{grid-column:1/-1}.fwd>.fmid::after,.fwd>.fmid::before{display:none}.outs{grid-template-columns:repeat(auto-fit,minmax(10rem,1fr))}}
-@media(max-width:680px){.job{padding-left:0}.xp::before,.job::before{display:none}.jh{padding:18px}.when{text-align:left}.fwd{grid-template-columns:1fr;gap:40px;padding:20px 18px}
- .ins{flex-direction:row;flex-wrap:wrap}
- .fwd>div:not(:last-child)::after{display:block;top:auto;bottom:-32px;right:auto;left:24px;width:2px;height:24px;background:repeating-linear-gradient(180deg,var(--fire) 0 5px,transparent 5px 9px);background-size:2px 18px;animation:none}
- .fwd>div:not(:last-child)::before{display:block;top:auto;bottom:-40px;right:auto;left:20px;border:5px solid transparent;border-top:7px solid var(--fire);border-bottom:0}}
-</style>
-<section class="band" id="experience"><div class="wrap">
-  <div class="xhead">
-    <div><h2>Experience</h2><p class="lede">Each role read as a forward pass: the tools that went in, the work they powered, and what came out the other side.</p></div>
-    <div class="flowkey">Inputs <i></i> Work <i></i> Outputs</div>
-  </div>
-  <div class="xp">
-
-    <article class="job act"><div class="jcard">
-      <header class="jh">
-        <div><h3>Digital Analyst (Co-op)</h3><p class="org">PS&amp;Co Data Lab · one of three engineers shipping the Intelligence Hub</p></div>
-        <div class="when"><span class="live">Active</span><br>Sep 2026 – Present<small>Vancouver, BC (hybrid)</small></div>
-      </header>
-      <div class="fwd">
-        <div class="fin"><h4>Inputs</h4><ul class="ins"><li>Node.js / Express</li><li>React / TypeScript</li><li>Firebase</li><li>Cloud Run + Storage</li><li>IAM</li><li>GitHub Actions</li><li>Gotenberg</li></ul></div>
-        <div class="fmid"><h4>What I built</h4>
-          <ul class="did">
-            <li><strong>PDF export for AI-generated executive reports:</strong> an Express endpoint driving Gotenberg (headless Chromium) on Cloud Run, files in Cloud Storage behind signed URLs, two layouts, and live progress in React through Firestore listeners.</li>
-            <li><strong>Shipped to test and production</strong> through GitHub Actions with least-privilege IAM per environment, then traced a production-only failure to missing config and URL-signing permissions and restored delivery.</li>
-            <li><strong>Survey encoding bug:</strong> traced answers showing 0% to mojibake and Windows-1252 vs UTF-8 mismatches, scanned stored schemas read-only, and shipped fixes so new uploads are cleaned automatically.</li>
-            <li><strong>Comparison feature:</strong> replaced duplicated question-matching logic with one shared matcher and wrote the design doc planning the remaining fixes.</li>
-          </ul>
-          <details><summary>More from this role</summary><ul class="did">
-            <li>Session policy with Firebase Authentication capping sessions at 7 days with an opt-in "Keep me signed in", plus a fix for a state bug that showed the login prompt to signed-in users.</li>
-            <li>Role-gated admin user deletion through an Express endpoint and the Firebase Admin SDK that blocks deleting Super Admins, with accessible themed confirmation modals.</li>
-            <li>An import health check panel reporting per-file encoding results, repaired characters and unmatched answers, so problems surface at upload instead of in client reports.</li>
-            <li>A shared "not asked" placeholder so missing questions show "—" instead of a misleading 0%, and label-based answer matching for comparisons (in progress).</li>
-            <li>Small single-purpose pull requests with written test plans, peer code review, and release notes for technical and non-technical colleagues.</li>
-          </ul></details>
-        </div>
-        <div class="fout"><h4>Outputs</h4><div class="outs">
-          <div class="o"><b>71 / 299</b><span>stored survey schemas found corrupted</span></div>
-          <div class="o"><b>5 fixes</b><span>shipped so new uploads clean themselves</span></div>
-          <div class="o"><b>7 → 1</b><span>duplicated matchers merged into one</span></div>
-          <div class="o"><b>2 envs</b><span>PDF export live in test and production</span></div>
-        </div></div>
-      </div>
-    </div></article>
-
-    <article class="job act"><div class="jcard">
-      <header class="jh">
-        <div><h3>Research Assistant, Safety Assurance &amp; NLP</h3><p class="org">University of Victoria · supervised by Prof. Simon Diemert</p></div>
-        <div class="when"><span class="live">Active</span><br>Oct 2026 – Present<small>Victoria, BC</small></div>
-      </header>
-      <div class="fwd">
-        <div class="fin"><h4>Inputs</h4><ul class="ins"><li>Python</li><li>PyTorch</li><li>sentence-transformers</li><li>pandas</li><li>Graph parsing</li></ul></div>
-        <div class="fmid"><h4>What I built</h4>
-          <ul class="did">
-            <li><strong>An evaluation pipeline</strong> testing whether text embedding models capture semantic similarity between failure modes in safety-critical systems.</li>
-            <li><strong>Parsed CERN's Large Hadron Collider assurance case</strong> from the Socrates tool, extracted every defeater (failure hypothesis), and resolved the argument graph to classify each by the node it attacks.</li>
-            <li><strong>A reproducible stratified sample</strong> as a representative test set for expert similarity coding.</li>
-            <li><strong>Compared three open-weight models</strong> on pairwise cosine similarity and showed that the choice of model materially changes similarity-based safety analyses.</li>
-          </ul>
-        </div>
-        <div class="fout"><h4>Outputs</h4><div class="outs">
-          <div class="o"><b>500 nodes</b><span>assurance case parsed</span></div>
-          <div class="o"><b>106</b><span>defeaters extracted and classified</span></div>
-          <div class="o"><b>190</b><span>pairwise comparisons for expert coding</span></div>
-          <div class="o"><b>ρ 0.65–0.85</b><span>cross-model agreement: only moderate</span></div>
-          <a class="wu" href="projects/safety-research.html">Read the research write-up →</a>
-        </div></div>
-      </div>
-    </div></article>
-
-    <article class="job"><div class="jcard">
-      <header class="jh">
-        <div><h3>Undergraduate Research Assistant</h3><p class="org">GAIDG Lab, University of Victoria</p></div>
-        <div class="when">Feb 2026 – Jun 2026<small>Victoria, BC</small></div>
-      </header>
-      <div class="fwd">
-        <div class="fin"><h4>Inputs</h4><ul class="ins"><li>Python</li><li>Gymnasium</li><li>stable-baselines3</li><li>PyTorch</li></ul></div>
-        <div class="fmid"><h4>What I built</h4>
-          <ul class="did">
-            <li><strong>A custom Gymnasium environment</strong> for stochastic energy dispatch, modelling real-world uncertainty with clipped Gaussian distributions over a full 24-hour horizon.</li>
-            <li><strong>Trained a Soft Actor-Critic agent</strong> to convergence, with quality checks on model outputs before results went downstream.</li>
-            <li><strong>Nonlinear cost modelling</strong> in place of flat assumptions, plus an automated validation pipeline for the generated datasets and reproducible documentation for the team.</li>
-          </ul>
-        </div>
-        <div class="fout"><h4>Outputs</h4><div class="outs">
-          <div class="o"><b>48</b><span>half-hour intervals per episode</span></div>
-          <div class="o"><b>200K</b><span>training timesteps to convergence</span></div>
-          <div class="o"><b>~315</b><span>mean reward at convergence</span></div>
-          <a class="wu" href="projects/energy-rl.html">Read the research write-up →</a>
-        </div></div>
-      </div>
-    </div></article>
-
-  </div>
-</div></section>
-
-<style>
-.projects{background:var(--soft);border-block:1px solid var(--line)}
-.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
-.tags span{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
-.card{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:26px;display:flex;flex-direction:column;overflow:hidden}
-.card .k{font:700 36px/1 "Space Grotesk",sans-serif;letter-spacing:-.03em;color:var(--fireink)}
-.card .k small{display:block;font:600 14px Inter,sans-serif;color:var(--slate);letter-spacing:0;margin-top:6px}
-.card h3{font-size:21px;margin-top:20px}
-.card .d{color:var(--slate);font-size:14px;font-weight:600;margin:4px 0 0}
-.card p.b{margin:12px 0 0;flex:1}
-.card a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;margin-top:14px;text-underline-offset:4px}
-.card.lead{grid-column:span 2;background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.card.lead .k{color:var(--fire)}
-.card.lead .k small,.card.lead .d{color:color-mix(in srgb,var(--bg) 65%,transparent)}
-.card.lead .tags span{background:transparent;border-color:color-mix(in srgb,var(--bg) 25%,transparent)}
-.card.lead svg{position:absolute;right:-20px;top:-10px;width:240px;height:180px;opacity:.5}
-.card .cl2{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:14px}
-.card .cl2 a{margin-top:0}
-.card a.go{color:var(--fireink)}
-.card.lead a.go{color:var(--fire)}
-.card.wide{grid-column:1/-1}
-@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.card.lead,.card.wide{grid-column:auto}.card.lead svg{display:none}}
-</style>
-<section class="band projects" id="projects"><div class="wrap">
-  <h2>Projects</h2>
-  <p class="lede">Built end to end, from raw data to a deployed product. Each one has a full write-up with its architecture drawn as a network.</p>
-  <div class="grid">
-    <article class="card lead">
-      <svg viewBox="0 0 240 180" aria-hidden="true"><g stroke="#ff4d3d" stroke-opacity=".5" fill="none"><path d="M30 40L120 30L210 60M30 40L120 90L210 60M30 140L120 90L210 130M30 140L120 150L210 130M30 90L120 30M30 90L120 150"/></g><g fill="#ff4d3d"><circle cx="30" cy="40" r="5"/><circle cx="30" cy="90" r="5"/><circle cx="30" cy="140" r="5"/><circle cx="120" cy="30" r="6"/><circle cx="120" cy="90" r="6"/><circle cx="120" cy="150" r="6"/><circle cx="210" cy="60" r="7"/><circle cx="210" cy="130" r="7"/></g></svg>
-      <div class="k">±15%<small>median forecast error</small></div>
-      <h3>Puck Prep: AI demand forecasting for the Victoria Royals</h3>
-      <p class="d">Hackathon · Mar 2026</p>
-      <p class="b">Forecasts what fans will buy at each stand and in each period from 240K+ point-of-sale transactions across 67 games, then builds prep plans by perishability. During the game it replays sales live, flags drift with a traffic light, and has Claude Haiku explain why. I owned the back end, model and data pipeline on a two-person team.</p>
-      <div class="tags"><span>Python</span><span>scikit-learn</span><span>Flask-SocketIO</span><span>React</span><span>Claude API</span></div>
-      <div class="cl2"><a class="go" href="projects/puck-prep.html">Read the case study</a><a href="https://github.com/YatinDanani/VIC_SAVE_PUCK">Code</a></div>
-    </article>
-    <article class="card">
-      <div class="k">18<small>Canadian cities modelled</small></div>
-      <h3>Canadian Rental Housing Analytics</h3>
-      <p class="d">Apr 2026</p>
-      <p class="b">ETL on real CMHC and Statistics Canada data into PostgreSQL, an XGBoost model tested with leave-one-city-out validation and bootstrap intervals, served by FastAPI to a Next.js dashboard, with 4-stage CI/CD.</p>
-      <div class="tags"><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>XGBoost</span><span>Docker</span></div>
-      <div class="cl2"><a class="go" href="projects/housing.html">Read the case study</a><a href="https://github.com/YatinDanani/canadian-housing-analysis">Code</a><a href="https://cadhouseanalyze.vercel.app">Live</a></div>
-    </article>
-    <article class="card">
-      <div class="k">106<small>defeaters classified</small></div>
-      <h3>Failure-mode similarity in safety cases</h3>
-      <p class="d">Research · ongoing</p>
-      <p class="b">Do embedding models agree on which safety failure modes are alike? Working from CERN's LHC assurance case, three models agree only moderately, so the choice of model shapes the analysis.</p>
-      <div class="tags"><span>sentence-transformers</span><span>PyTorch</span><span>pandas</span></div>
-      <div class="cl2"><a class="go" href="projects/safety-research.html">Read the write-up</a></div>
-    </article>
-    <article class="card">
-      <div class="k">200K<small>training timesteps</small></div>
-      <h3>RL for stochastic energy dispatch</h3>
-      <p class="d">Research · 2026</p>
-      <p class="b">A custom Gymnasium environment over a 24-hour horizon and a Soft Actor-Critic agent trained to convergence, with nonlinear cost modelling and automated data validation.</p>
-      <div class="tags"><span>Gymnasium</span><span>stable-baselines3</span><span>SAC</span></div>
-      <div class="cl2"><a class="go" href="projects/energy-rl.html">Read the write-up</a></div>
-    </article>
-    <article class="card">
-      <div class="k">4<small>note categories predicted</small></div>
-      <h3>Medical Clinic System</h3>
-      <p class="d">Software engineering</p>
-      <p class="b">An MVC patient-records app with a PyQt6 GUI and a CLI. I added a TF-IDF and Naive Bayes layer that sorts each clinical note as it is written, with a confidence level.</p>
-      <div class="tags"><span>Python</span><span>PyQt6</span><span>scikit-learn</span></div>
-      <div class="cl2"><a class="go" href="projects/clinic-system.html">Read the case study</a><a href="https://github.com/YatinDanani/Medical-Clinic-System--">Code</a></div>
-    </article>
-    <article class="card wide">
-      <div class="k">0<small>3D libraries used</small></div>
-      <h3>3D Park Scene in raw WebGL2</h3>
-      <p class="d">Computer graphics</p>
-      <p class="b">A park at dusk with a walking dog, windmills and fireflies, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures.</p>
-      <div class="tags"><span>WebGL2</span><span>GLSL</span><span>JavaScript</span></div>
-      <div class="cl2"><a class="go" href="projects/park-scene.html">Read the case study</a><a href="https://github.com/YatinDanani/Computer-Graphics-3D-Park-Scene">Code</a></div>
-    </article>
-  </div>
-</div></section>
-
-<style>
-.skhead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,26rem);gap:24px 48px;align-items:end}
-.read{background:var(--ink);color:var(--bg);border-radius:22px;padding:20px 22px;min-height:150px}
-.read .k{font-size:13px;font-weight:600;color:var(--fire)}
-.read h3{font-size:24px;margin-top:6px;display:flex;align-items:center;gap:10px}
-.read h3::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--fire);flex:none}
-.read p{margin:8px 0 0;font-size:15px;color:color-mix(in srgb,var(--bg) 72%,transparent)}
-.wires{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.wires a{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;text-decoration:none;border:1px solid color-mix(in srgb,var(--bg) 28%,transparent);display:inline-flex;align-items:center;gap:6px}
-.wires a::before{content:"→";color:var(--fire)}
-.wires a:hover{background:color-mix(in srgb,var(--bg) 12%,transparent)}
-.skbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:32px}
-.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:999px;padding:3px}
-.seg button{border:0;background:none;color:var(--slate);font:600 14px Inter,sans-serif;min-height:40px;padding:0 16px;border-radius:999px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.wkey{display:flex;align-items:center;gap:8px;color:var(--slate);font-size:14px;font-weight:600}
-.clus{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:18px}
-.cl{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:18px}
-.cl h3{font:700 15px Inter,sans-serif;letter-spacing:0;display:flex;justify-content:space-between;gap:8px}
-.cl h3 small{color:var(--slate);font-weight:600}
-.cl .nodes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.sn{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:4px 11px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:600 13.5px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,opacity .2s}
-.sn::before{content:"";width:9px;height:9px;border-radius:50%;flex:none;border:2px solid var(--ink)}
-.sn.w::before{background:var(--ink)}
+.layer{padding:16vh 0}
+.lh{display:inline-flex;align-items:center;gap:10px;font:600 14px "Space Grotesk",sans-serif;color:var(--fire2)}
+.lh i{width:26px;height:2px;background:linear-gradient(90deg,var(--fire),transparent)}
+.layer h2{font-size:clamp(34px,4.4vw,54px);margin-top:12px}
+.lede{color:var(--slate);margin:14px 0 0;max-width:52ch;font-size:17px}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.grp{padding:18px 18px 16px;margin-top:14px}
+.grp h3{font:700 14px Inter,sans-serif;letter-spacing:0;color:var(--slate);display:flex;justify-content:space-between}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sn{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);color:var(--ink);font:600 13.5px Inter,sans-serif;text-align:left;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.sn::before{content:"";width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);flex:none}
+.sn.w::before{background:#fff;box-shadow:0 0 8px rgba(255,255,255,.8)}
 .sn .wt{display:inline-flex;gap:2px}
 .sn .wt i{width:4px;height:4px;border-radius:50%;background:var(--fire)}
-.sn:hover{border-color:var(--fire)}
-.sn.sel{border-color:var(--fire);background:color-mix(in srgb,var(--fire) 12%,var(--bg))}
-.sn.sel::before{border-color:var(--fire);background:var(--fire)}
-.sn.peer{border-color:color-mix(in srgb,var(--fire) 45%,var(--line))}
-.clus.only .sn:not(.w){display:none}
-.cert{margin-top:18px;color:var(--slate);font-weight:600;font-size:15px}
-.cert b{color:var(--ink)}
-@media(max-width:1100px){.clus{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:800px){.skhead{grid-template-columns:1fr}}
-@media(max-width:560px){.clus{grid-template-columns:1fr}}
+.sn:hover,.sn.sel{border-color:var(--fire);background:rgba(255,77,61,.12);box-shadow:0 0 18px rgba(255,77,61,.25)}
+.read{padding:16px 18px;margin-top:22px;min-height:100px}
+.read .k{font:600 13px "Space Grotesk",sans-serif;color:var(--fire2)}
+.read h3{font-size:22px;margin-top:4px}
+.read p{margin:6px 0 0;color:var(--slate);font-size:15px}
+.wires{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.wires a{font-size:13px;font-weight:700;padding:5px 11px;border-radius:999px;text-decoration:none;border:1px solid rgba(255,77,61,.45);color:var(--fire2)}
+.wires a::before{content:"→ "}
 </style>
-<section class="band" id="skills"><div class="wrap">
-  <div class="skhead">
-    <div><h2>Every input</h2><p class="lede">The full input layer. Filled nodes are wired into roles or projects on this page, and the red dots show how many each one feeds. Select any node to follow its connections.</p></div>
-    <div class="read" id="read" aria-live="polite"></div>
+<section class="layer" id="inputs" data-stage="inputs"><div class="col">
+  <div class="pe">
+    <div class="lh"><i></i>Layer 1 · Inputs</div>
+    <h2>What goes in</h2>
+    <p class="lede">Every tool I work with is an input. Bright nodes are wired into roles or projects on this page, and the red dots show how many each one feeds. Hover or tap one to watch it fire through the network.</p>
+    <div class="glass read" id="read" aria-live="polite"></div>
+    <div id="skills"></div>
   </div>
-  <div class="skbar">
-    <div class="seg" role="group" aria-label="Filter skills"><button type="button" aria-pressed="true" data-f="all">All inputs</button><button type="button" aria-pressed="false" data-f="w">Wired into my work</button></div>
-    <span class="wkey"><span class="sn w" style="pointer-events:none;min-height:30px">Example <span class="wt"><i></i><i></i></span></span> = feeds 2 roles or projects</span>
-  </div>
-  <div class="clus" id="clus"></div>
-  <p class="cert">Certification: <b>AEO Fundamentals</b></p>
 </div></section>
 
 <style>
-.contact{background:var(--ink);color:var(--bg);position:relative;overflow:hidden}
-.contact h2{font-size:clamp(36px,5vw,60px)}
-.contact .lede{color:color-mix(in srgb,var(--bg) 70%,transparent)}
-.out-node{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
-.out-node a{display:inline-flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 22px;border-radius:18px;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent);text-decoration:none;font-weight:700}
-.out-node a small{font-weight:500;opacity:.7;font-size:14px}
-.out-node a.p{background:var(--fire);color:#fff;border-color:var(--fire)}
-.out-node a:hover{transform:translateY(-1px)}
-.foot{margin-top:56px;font-size:14px;opacity:.6}
+.card{padding:24px;margin-top:22px;transition:border-color .3s,box-shadow .3s}
+.card.act{border-color:rgba(255,77,61,.55);box-shadow:0 0 0 1px rgba(255,77,61,.2),0 20px 60px rgba(0,0,0,.4)}
+.when{color:var(--slate);font-size:14px;font-weight:600}
+.live{color:var(--fire2);font-weight:700;margin-right:8px}
+.card h3{font-size:clamp(22px,2.4vw,27px);margin-top:6px}
+.org{color:var(--slate);font-weight:600;margin:6px 0 0;font-size:15px}
+.flow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 14px;margin-top:18px;align-items:start}
+.flow>span{font:600 12.5px "Space Grotesk",sans-serif;color:var(--slate);padding-top:6px;white-space:nowrap}
+.mini{display:flex;flex-wrap:wrap;gap:5px}
+.mini span{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14)}
+.outs{display:flex;flex-wrap:wrap;gap:8px}
+.outs div{padding:7px 11px;border-radius:12px;background:rgba(255,77,61,.1);border:1px solid rgba(255,77,61,.35)}
+.outs b{display:block;font:700 19px/1.1 "Space Grotesk",sans-serif;color:var(--fire2);white-space:nowrap}
+.outs small{display:block;font-size:12px;color:var(--slate);margin-top:2px;max-width:17ch;line-height:1.3}
+.card ul{margin:16px 0 0;padding-left:1.1em}
+.card li{margin:7px 0;font-size:15.5px}
+.card li::marker{color:var(--fire)}
+details{margin-top:6px}
+summary{cursor:pointer;font-weight:700;color:var(--fire2);min-height:44px;display:inline-flex;align-items:center}
+.go{display:inline-flex;align-items:center;margin-top:14px;font-weight:700;color:var(--fire2);min-height:44px;text-underline-offset:4px}
+.go2{margin-left:18px;color:var(--ink)}
+.sub{margin-top:14vh}
 </style>
-<section class="band contact" id="contact"><div class="wrap">
-  <h2>Final output: let's talk.</h2>
+<section class="layer" id="hidden" data-stage="work"><div class="col">
+  <div class="pe">
+    <div class="lh"><i></i>Layer 2 · Hidden</div>
+    <h2>Where the work happens</h2>
+    <p class="lede">Each role and project is a hidden unit. As each one scrolls into view, the network runs a forward pass through it: the tools that went in, and the results that came out.</p>
+  </div>
+  <div id="roles"></div>
+  <div class="pe sub" id="projects">
+    <div class="lh"><i></i>Layer 2 · Hidden, continued</div>
+    <h2>Projects</h2>
+    <p class="lede">Built end to end, from raw data to a deployed product. Each has a full write-up with its architecture drawn as a network.</p>
+  </div>
+  <div id="projs"></div>
+</div></section>
+
+<style>
+.res{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:24px}
+.r{padding:18px;cursor:pointer;text-align:left;color:inherit;font:inherit}
+.r b{display:block;font:700 clamp(28px,3.2vw,38px)/1 "Space Grotesk",sans-serif;color:var(--fire2);letter-spacing:-.03em;white-space:nowrap;text-shadow:0 0 24px rgba(255,77,61,.45)}
+.r span{display:block;margin-top:8px;font-size:14.5px;line-height:1.4}
+.r small{display:block;margin-top:6px;color:var(--slate);font-size:12.5px;font-weight:600}
+.r:hover,.r:focus-visible{border-color:rgba(255,77,61,.55)}
+@media(max-width:420px){.res{grid-template-columns:1fr}}
+</style>
+<section class="layer" id="outputs" data-stage="outputs"><div class="col pe">
+  <div class="lh"><i></i>Layer 3 · Outputs</div>
+  <h2>What came out</h2>
+  <p class="lede">The output layer: results I can point to. Select one to trace it back through the work to the tools behind it.</p>
+  <div class="res" id="res"></div>
+</div></section>
+
+<style>
+.end{min-height:100vh;display:flex;align-items:center;padding:16vh 0 24vh}
+.end h2{font-size:clamp(40px,6vw,76px)}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.lk{display:inline-flex;flex-direction:column;justify-content:center;min-height:64px;padding:10px 22px;border-radius:18px;text-decoration:none;font-weight:700}
+.lk small{font-weight:500;color:var(--slate);font-size:14px}
+.lk.p{background:var(--fire);border-color:var(--fire);color:#fff;box-shadow:0 0 30px rgba(255,77,61,.4)}
+.lk.p small{color:rgba(255,255,255,.85)}
+.foot{margin-top:56px;font-size:14px;color:var(--slate)}
+</style>
+<section class="end" id="contact" data-stage="end"><div class="col pe">
+  <div class="lh"><i></i>Training complete</div>
+  <h2>Converged. Let's talk.</h2>
   <p class="lede">I'm open to software, data and ML roles. Email is the fastest way to reach me.</p>
-  <div class="out-node">
-    <a class="p" href="mailto:yatindanani2520@gmail.com">Email<small>yatindanani2520@gmail.com</small></a>
-    <a href="https://www.linkedin.com/in/ydvic">LinkedIn<small>linkedin.com/in/ydvic</small></a>
-    <a href="https://github.com/YatinDanani">GitHub<small>github.com/YatinDanani</small></a>
+  <div class="links">
+    <a class="lk glass p" href="mailto:yatindanani2520@gmail.com">Email<small>yatindanani2520@gmail.com</small></a>
+    <a class="lk glass" href="https://www.linkedin.com/in/ydvic">LinkedIn<small>linkedin.com/in/ydvic</small></a>
+    <a class="lk glass" href="https://github.com/YatinDanani">GitHub<small>github.com/YatinDanani</small></a>
   </div>
   <p class="foot">© 2026 Yatin Danani · Victoria, BC</p>
 </div></section>
 
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const col = id => getComputedStyle(document.getElementById(id)).color;
-  const FIRE = [255, 77, 61];
+/* ================= DATA ================= */
+const IN = [
+  ["py","Python"],["ts","TypeScript"],["web","JavaScript / HTML / CSS"],["react","React / Next.js"],["node","Node.js / Express"],
+  ["fb","Firebase"],["gcp","Google Cloud"],["ci","Docker / CI/CD"],["sql","SQL / PostgreSQL"],["torch","PyTorch"],
+  ["ml","XGBoost / scikit-learn"],["rl","Reinforcement learning"],["nlp","Embeddings / NLP"],["llm","LLM APIs"],["gl","WebGL2 / GLSL"],["qt","PyQt6"]
+];
+const WORK = [
+  { id:"psco", role:true, now:true, t:"Digital Analyst (Co-op)", short:"PS&Co Data Lab", org:"PS&Co Data Lab · one of three engineers shipping the Intelligence Hub", when:"Sep 2026 – Present", where:"Vancouver, BC (hybrid)",
+    ins:["ts","web","react","node","fb","gcp","ci"], tools:["Node.js","Express","React","TypeScript","Firebase","Cloud Run","Cloud Storage","IAM","GitHub Actions","Gotenberg"],
+    pts:["<strong>PDF export</strong> for AI-generated executive reports: an Express endpoint driving Gotenberg (headless Chromium) on Cloud Run, files in Cloud Storage behind signed URLs, with live progress in React through Firestore listeners.",
+         "<strong>Shipped to test and production</strong> through GitHub Actions with least-privilege IAM per environment, then traced a production-only failure to missing config and URL-signing permissions and restored delivery.",
+         "<strong>Survey encoding bug:</strong> traced answers showing 0% to mojibake and Windows-1252 vs UTF-8 mismatches, scanned stored schemas read-only, and shipped fixes so new uploads clean themselves.",
+         "<strong>Comparison feature:</strong> merged duplicated question-matching logic into one shared matcher and wrote the design doc planning the remaining fixes as 11 small releases."],
+    more:["Session policy with Firebase Authentication capping sessions at 7 days with an opt-in \"Keep me signed in\", plus a fix for a state bug that showed the login prompt to signed-in users.",
+          "Role-gated admin user deletion through an Express endpoint and the Firebase Admin SDK that blocks deleting Super Admins, with accessible themed confirmation modals.",
+          "An import health check panel reporting per-file encoding results, repaired characters and unmatched answers, so problems surface at upload.",
+          "A shared \"not asked\" placeholder so missing questions show \"—\" instead of a misleading 0%, and label-based answer matching for comparisons (in progress).",
+          "Small single-purpose pull requests with written test plans, peer code review, and release notes for technical and non-technical colleagues."],
+    outs:[["71/299","schemas found corrupted"],["5 fixes","shipped for uploads"],["7 → 1","matchers merged"],["2 envs","PDF export live"]] },
+  { id:"safe", role:true, now:true, t:"Research Assistant, Safety Assurance & NLP", short:"Safety Assurance RA", org:"University of Victoria · supervised by Prof. Simon Diemert", when:"Oct 2026 – Present", where:"Victoria, BC",
+    ins:["py","torch","nlp"], tools:["Python","PyTorch","sentence-transformers","pandas","Graph parsing"],
+    pts:["<strong>An evaluation pipeline</strong> testing whether text embedding models capture semantic similarity between failure modes in safety-critical systems.",
+         "<strong>Parsed CERN's Large Hadron Collider assurance case</strong>, extracted every defeater (failure hypothesis), and resolved the argument graph to classify each by the node it attacks.",
+         "<strong>Compared three open-weight models</strong> on a reproducible stratified sample and showed that the choice of model materially changes similarity-based safety analyses."],
+    outs:[["500 nodes","assurance case parsed"],["106","defeaters classified"],["190","pairwise comparisons"],["ρ 0.65–0.85","cross-model agreement"]],
+    href:"projects/safety-research.html", link:"Read the research write-up" },
+  { id:"gaidg", role:true, t:"Undergraduate Research Assistant", short:"GAIDG Lab RA", org:"GAIDG Lab, University of Victoria", when:"Feb 2026 – Jun 2026", where:"Victoria, BC",
+    ins:["py","torch","rl"], tools:["Python","Gymnasium","stable-baselines3","PyTorch"],
+    pts:["<strong>A custom Gymnasium environment</strong> for stochastic energy dispatch, modelling uncertainty with clipped Gaussians over 48 half-hour intervals.",
+         "<strong>Trained a Soft Actor-Critic agent</strong> to convergence, with quality checks before results went downstream.",
+         "<strong>Nonlinear cost modelling</strong> in place of flat assumptions, plus an automated validation pipeline and reproducible documentation."],
+    outs:[["48","half-hour steps"],["200K","training timesteps"],["~315","mean reward"]],
+    href:"projects/energy-rl.html", link:"Read the research write-up" },
+  { id:"puck", t:"Puck Prep: AI demand forecasting", short:"Puck Prep", org:"Hackathon · for the Victoria Royals", when:"Mar 2026",
+    ins:["py","ml","react","llm"], tools:["Python","pandas","scikit-learn","Flask-SocketIO","FastAPI","React","Claude API"],
+    pts:["Forecasts what fans will buy at each stand and in each period from <strong>240K+ point-of-sale transactions</strong> across 67 games, then builds prep plans by perishability.",
+         "During the game it replays sales live, flags drift with a traffic light, and has <strong>Claude Haiku</strong> explain why.",
+         "I owned the back end, model and data pipeline on a two-person team."],
+    outs:[["±15%","median forecast error"],["240K+","transactions"],["3","crowd archetypes"]],
+    href:"projects/puck-prep.html", link:"Read the case study", code:"https://github.com/YatinDanani/VIC_SAVE_PUCK" },
+  { id:"house", t:"Canadian Rental Housing Analytics", short:"Rental Housing Analytics", org:"Personal project · ETL + ML platform", when:"Apr 2026",
+    ins:["py","sql","ml","react","ts","ci"], tools:["Python","PostgreSQL","XGBoost","FastAPI","Next.js","Docker","GitHub Actions"],
+    pts:["ETL on <strong>real CMHC and Statistics Canada data</strong> into PostgreSQL, with vacancy, rent-growth and market-tightness features.",
+         "An XGBoost model tested with <strong>leave-one-city-out validation</strong> and bootstrap intervals, served by FastAPI to a Next.js dashboard.",
+         "A <strong>4-stage CI/CD pipeline</strong> lints, tests, builds and ships on every merge."],
+    outs:[["18","cities modelled"],["4-stage","CI/CD"],["Oct 2026","rent forecast"]],
+    href:"projects/housing.html", link:"Read the case study", code:"https://github.com/YatinDanani/canadian-housing-analysis", live:"https://cadhouseanalyze.vercel.app" },
+  { id:"clinic", t:"Medical Clinic System", short:"Medical Clinic System", org:"Software engineering · note classifier", when:"Software engineering",
+    ins:["py","ml","qt"], tools:["Python","PyQt6","scikit-learn","TF-IDF","Naive Bayes"],
+    pts:["An MVC patient-records app with a <strong>PyQt6 GUI</strong> and a CLI sharing one controller.",
+         "I added a <strong>TF-IDF and Naive Bayes</strong> layer that sorts each clinical note as it is written, with a confidence level."],
+    outs:[["4","note categories"],["2","interfaces"]],
+    href:"projects/clinic-system.html", link:"Read the case study", code:"https://github.com/YatinDanani/Medical-Clinic-System--" },
+  { id:"park", t:"3D Park Scene in raw WebGL2", short:"3D Park Scene", org:"Computer graphics", when:"Computer graphics",
+    ins:["gl","web"], tools:["WebGL2","GLSL","JavaScript","Blinn-Phong"],
+    pts:["A park at dusk with a walking dog, windmills and fireflies, built <strong>without any 3D library</strong>.",
+         "4-level joint hierarchies, a <strong>day-to-night lighting cycle</strong>, hand-written Blinn-Phong shaders and procedural textures."],
+    outs:[["0","3D libraries"],["4","lighting phases"]],
+    href:"projects/park-scene.html", link:"Read the case study", code:"https://github.com/YatinDanani/Computer-Graphics-3D-Park-Scene" }
+];
+WORK.find(w => w.id === "clinic").org = "Python desktop app with a note classifier";
+WORK.find(w => w.id === "park").org = "WebGL2, GLSL and hand-written shaders";
+const OUT = [
+  ["o1","71/299","corrupted survey schemas found and fixed","psco"],
+  ["o2","2 envs","PDF export live in test and production","psco"],
+  ["o3","ρ 0.65–0.85","agreement between embedding models, measured","safe"],
+  ["o4","~315","mean reward when the RL agent converged","gaidg"],
+  ["o5","±15%","median error forecasting arena demand","puck"],
+  ["o6","18 cities","in leave-one-city-out validation","house"],
+  ["o7","4 classes","of clinical note sorted automatically","clinic"],
+  ["o8","4 phases","of real-time day-to-night lighting","park"]
+];
+// skill: [name, works it feeds (codes), input neuron]
+const SK = [
+  ["Languages", [["Python","SGKHC","py"],["TypeScript","PH","ts"],["JavaScript","PW","web"],["SQL","H","sql"],["GLSL","W","gl"],["HTML5","P","web"],["CSS","P","web"],["Java",""],["R",""]]],
+  ["Frontend", [["React","PK","react"],["Next.js","H","react"],["Recharts","HK","react"],["Tailwind CSS","H","react"],["Vite","K","react"],["WebGL2","W","gl"],["Highcharts","","react"]]],
+  ["Backend", [["Node.js","P","node"],["Express","P","node"],["REST APIs","PH","node"],["FastAPI","HK","py"],["Flask","K","py"],["Flask-SocketIO","K","py"],["WebSockets","K","node"],["SQLAlchemy","H","sql"],["Flask-Limiter","","py"],["bcrypt","","node"]]],
+  ["ML and data", [["PyTorch","SG","torch"],["scikit-learn","KC","ml"],["pandas","SKH","py"],["NumPy","K","py"],["Gymnasium","G","rl"],["stable-baselines3","G","rl"],["sentence-transformers","S","nlp"],["XGBoost","H","ml"],["Claude API","K","llm"],["Matplotlib","","py"],["RAG pipelines","","llm"],["OpenAI API","","llm"]]],
+  ["Cloud and DevOps", [["GitHub Actions","PH","ci"],["CI/CD","PH","ci"],["Docker","H","ci"],["Google Cloud Run","P","gcp"],["Cloud Storage","P","gcp"],["IAM","P","gcp"],["gcloud CLI","P","gcp"],["GHCR","H","ci"],["Railway","H","ci"],["Cloud Logging","","gcp"]]],
+  ["Databases and auth", [["PostgreSQL","H","sql"],["MongoDB","","sql"],["Firebase Auth","P","fb"],["Firestore","P","fb"],["Firebase Admin SDK","P","fb"],["Firebase Storage","P","fb"]]],
+  ["Tools", [["Git","PC"],["GitHub code review","P"],["Gotenberg","P","node"],["PyQt6","C","qt"],["OpenGL","","gl"]]],
+  ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","P"],["Cross-functional collaboration","P"],["Technical communication","P"]]]
+];
+const CODE = { P:"psco", S:"safe", G:"gaidg", K:"puck", H:"house", C:"clinic", W:"park" };
+const byId = Object.fromEntries(WORK.map(w => [w.id, w]));
+const inName = Object.fromEntries(IN);
 
-  /* ---------- Hero: live feed-forward network ---------- */
-  const cv = document.getElementById("hnet"), cx = cv.getContext("2d");
-  let W = 0, H = 0, nodes = [], layers = [], pulses = [], mouse = null, ink = "#000", lineC = "#ddd";
-  const shape = [5, 8, 9, 7, 4];
-  function build() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    W = cv.clientWidth; H = cv.clientHeight;
-    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ink = col("pInk"); lineC = col("pLine");
-    const narrow = W < 760, x0 = narrow ? W * 0.08 : W * 0.57, x1 = W * 0.94;
-    nodes = []; layers = [];
-    shape.forEach((n, li) => {
-      const x = x0 + (x1 - x0) * li / (shape.length - 1), arr = [];
-      for (let i = 0; i < n; i++) {
-        const y = H * 0.12 + (H * 0.76) * (n === 1 ? .5 : i / (n - 1)) + (Math.sin(li * 7 + i * 3) * 10);
-        const nd = { x, y, a: 0, li, i }; arr.push(nd); nodes.push(nd);
-      }
-      layers.push(arr);
+/* ================= CONTENT ================= */
+const $ = s => document.querySelector(s);
+function card(w) {
+  const outs = w.outs.map(([b, s]) => `<div><b>${b}</b><small>${s}</small></div>`).join("");
+  const links = [w.href ? `<a class="go" href="${w.href}">${w.link} →</a>` : "", w.code ? `<a class="go go2" href="${w.code}">Code</a>` : "", w.live ? `<a class="go go2" href="${w.live}">Live</a>` : ""].join("");
+  return `<article class="glass card pe" id="w-${w.id}" data-stage="work" data-focus="${w.id}">
+    <span class="when">${w.now ? '<span class="live">● Active</span>' : ""}${w.when}${w.where ? " · " + w.where : ""}</span>
+    <h3>${w.t}</h3><p class="org">${w.org}</p>
+    <div class="flow"><span>In</span><div class="mini">${w.tools.map(t => `<span>${t}</span>`).join("")}</div><span>Out</span><div class="outs">${outs}</div></div>
+    <ul>${w.pts.map(p => `<li>${p}</li>`).join("")}</ul>
+    ${w.more ? `<details><summary>More from this role</summary><ul>${w.more.map(p => `<li>${p}</li>`).join("")}</ul></details>` : ""}
+    ${links}</article>`;
+}
+$("#roles").innerHTML = WORK.filter(w => w.role).map(card).join("");
+$("#projs").innerHTML = WORK.filter(w => !w.role).map(card).join("");
+$("#res").innerHTML = OUT.map(([id, b, s, w]) => `<button type="button" class="glass r" data-out="${id}"><b>${b}</b><span>${s}</span><small>from ${byId[w].short}</small></button>`).join("");
+$("#skills").innerHTML = SK.map(([h, xs]) => `<div class="glass grp"><h3>${h}<span>${xs.length}</span></h3><div class="chips">${xs.map(([n, w, i]) =>
+  `<button type="button" class="sn${w ? " w" : ""}" data-n="${n}" data-w="${w}" data-in="${i || ""}">${n}${w ? `<span class="wt" aria-hidden="true">${[...w].map(() => "<i></i>").join("")}</span>` : ""}</button>`).join("")}</div></div>`).join("");
+
+const read = $("#read");
+function readSkill(b) {
+  document.querySelectorAll(".sn.sel").forEach(x => x.classList.remove("sel")); b.classList.add("sel");
+  const w = [...b.dataset.w].map(c => byId[CODE[c]]);
+  read.innerHTML = w.length
+    ? `<div class="k">Input · feeds ${w.length} ${w.length === 1 ? "unit" : "units"}</div><h3>${b.dataset.n}</h3><div class="wires">${w.map(x => `<a href="#w-${x.id}">${x.short}</a>`).join("")}</div>`
+    : `<div class="k">Input</div><h3>${b.dataset.n}</h3><p>In my toolkit from coursework and side work, not yet wired into anything on this page.</p>`;
+}
+readSkill(document.querySelector(".sn"));
+
+/* ================= HUD ================= */
+const spark = $("#hSpark"), sx = spark.getContext("2d");
+const lossAt = p => 0.045 + 2.255 * Math.exp(-4.4 * p) + 0.05 * Math.exp(-3 * p) * Math.sin(p * 40);
+const stageName = { hero: "Initialising weights", inputs: "Layer 1 · Inputs", work: "Layer 2 · Hidden", outputs: "Layer 3 · Outputs", end: "Converged" };
+function hud(p) {
+  $("#hEp").textContent = String(Math.round(p * 100)).padStart(3, "0");
+  $("#hLoss").textContent = lossAt(p).toFixed(3);
+  const r = Math.min(devicePixelRatio || 1, 2), W = spark.clientWidth, H = spark.clientHeight;
+  if (!W) return;
+  if (spark.width !== Math.round(W * r)) { spark.width = Math.round(W * r); spark.height = Math.round(H * r); }
+  sx.setTransform(r, 0, 0, r, 0, 0); sx.clearRect(0, 0, W, H);
+  sx.strokeStyle = "rgba(255,255,255,.12)"; sx.lineWidth = 1; sx.beginPath(); sx.moveTo(0, H - .5); sx.lineTo(W, H - .5); sx.stroke();
+  const y = q => 3 + (H - 6) * (1 - Math.min(1, lossAt(q) / 2.35));
+  sx.strokeStyle = "#ff4d3d"; sx.lineWidth = 1.6; sx.beginPath();
+  const n = Math.max(2, Math.round(p * 120));
+  for (let i = 0; i <= n; i++) { const q = p * i / n; i ? sx.lineTo(q * W, y(q)) : sx.moveTo(q * W, y(q)); }
+  sx.stroke();
+  sx.fillStyle = "#ff4d3d"; sx.beginPath(); sx.arc(Math.max(2.6, p * W), y(p), 2.6, 0, 7); sx.fill();
+}
+
+/* ================= STAGES ================= */
+let stage = "hero", focus = null, hoverPath = null;
+function pathOf(id) {
+  const s = new Set([id]);
+  if (byId[id]) { byId[id].ins.forEach(i => s.add(i)); OUT.filter(o => o[3] === id).forEach(o => s.add(o[0])); }
+  else if (inName[id]) WORK.filter(w => w.ins.includes(id)).forEach(w => { s.add(w.id); OUT.filter(o => o[3] === w.id).forEach(o => s.add(o[0])); });
+  else { const o = OUT.find(x => x[0] === id); if (o) { s.add(o[3]); byId[o[3]].ins.forEach(i => s.add(i)); } }
+  return s;
+}
+const ALL = new Set([...IN.map(i => i[0]), ...WORK.map(w => w.id), ...OUT.map(o => o[0])]);
+function litSet() {
+  if (hoverPath) return hoverPath;
+  if (stage === "inputs") return new Set(IN.map(i => i[0]));
+  if (stage === "work" && focus) return pathOf(focus);
+  if (stage === "work") return new Set(WORK.map(w => w.id));
+  if (stage === "outputs") return new Set([...OUT.map(o => o[0]), ...WORK.map(w => w.id)]);
+  if (stage === "end") return ALL;
+  return new Set();
+}
+const navLinks = [...document.querySelectorAll(".nav nav a")];
+function setStage(s, f) {
+  stage = s; focus = f || null;
+  $("#hStage").textContent = stageName[s] + (f ? " · " + byId[f].short : "");
+  document.querySelectorAll(".card.act").forEach(c => c.classList.remove("act"));
+  if (f) document.getElementById("w-" + f)?.classList.add("act");
+  const sec = s === "work" ? (f && !byId[f].role ? "projects" : "hidden") : s === "end" ? "contact" : s === "hero" ? "" : s;
+  navLinks.forEach(a => a.classList.toggle("cur", a.getAttribute("href") === "#" + sec));
+}
+const io = new IntersectionObserver(es => {
+  es.forEach(e => { if (e.isIntersecting) setStage(e.target.dataset.stage, e.target.dataset.focus); });
+}, { rootMargin: "-48% 0px -48% 0px" });
+document.querySelectorAll("[data-stage]").forEach(el => io.observe(el));
+
+// page → network
+const hoverOn = id => { hoverPath = id ? pathOf(id) : null; };
+document.addEventListener("pointerover", e => {
+  if (e.target.closest("#gl")) return;
+  const sn = e.target.closest(".sn"), r = e.target.closest(".r"), c = e.target.closest(".card");
+  if (sn) { readSkill(sn); hoverOn(sn.dataset.in || null); }
+  else if (r) hoverOn(r.dataset.out);
+  else if (c) hoverOn(c.dataset.focus);
+  else hoverOn(null);
+});
+document.addEventListener("focusin", e => {
+  const sn = e.target.closest(".sn"), r = e.target.closest(".r");
+  if (sn) { readSkill(sn); hoverOn(sn.dataset.in || null); } else if (r) hoverOn(r.dataset.out);
+});
+document.addEventListener("click", e => {
+  const sn = e.target.closest(".sn"), r = e.target.closest(".r");
+  if (sn) { readSkill(sn); hoverOn(sn.dataset.in || null); }
+  if (r) hoverOn(r.dataset.out);
+});
+
+let progress = 0;
+function onScroll() { const m = document.documentElement.scrollHeight - innerHeight; progress = m > 0 ? Math.min(1, Math.max(0, scrollY / m)) : 0; hud(progress); }
+addEventListener("scroll", onScroll, { passive: true }); addEventListener("resize", onScroll); onScroll();
+
+/* ================= 3D NETWORK ================= */
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const canvas = $("#gl");
+function fallback() { canvas.style.display = "none"; const d = document.createElement("div"); d.className = "fallback"; document.body.prepend(d); }
+let renderer = null;
+if (window.THREE) { try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (err) { renderer = null; } }
+if (!renderer) fallback(); else {
+  const T = THREE;
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(42, 1, .1, 200);
+  const net = new T.Group(); scene.add(net);
+
+  // nodes: real inputs, work and outputs, with unnamed neurons between them
+  const nodes = [];
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  function disc(list, x, r, kind) {
+    const n = list.length;
+    list.forEach((id, i) => {
+      const rr = r * Math.sqrt((i + .5) / n), a = i * 2.39996 + x;
+      nodes.push({ id, kind, x: x + (rnd() - .5) * .9, y: rr * Math.cos(a), z: rr * Math.sin(a), cur: 0 });
     });
   }
-  function fire(nd, s = 1) {
-    nd.a = Math.min(1, nd.a + s);
-    const next = layers[nd.li + 1]; if (!next) return;
-    const k = 1 + (Math.random() * 2 | 0);
-    for (let j = 0; j < k; j++) pulses.push({ a: nd, b: next[Math.random() * next.length | 0], t: 0, v: .012 + Math.random() * .012 });
-  }
-  let last = 0, tick = 0;
-  function frame(ts) {
-    const dt = Math.min(50, ts - last || 16); last = ts; tick++;
-    if (tick % 90 === 0) { ink = col("pInk"); lineC = col("pLine"); }
-    cx.clearRect(0, 0, W, H);
-    const narrow = W < 760;
-    cx.globalAlpha = narrow ? .45 : 1;
-    cx.lineWidth = 1; cx.strokeStyle = lineC; cx.beginPath();
-    for (let l = 0; l < layers.length - 1; l++) for (const a of layers[l]) for (const b of layers[l + 1]) { cx.moveTo(a.x, a.y); cx.lineTo(b.x, b.y); }
-    cx.stroke();
-    if (!reduce && Math.random() < dt / 260) fire(layers[0][Math.random() * layers[0].length | 0], .9);
-    if (mouse) for (const nd of nodes) { const d = Math.hypot(nd.x - mouse.x, nd.y - mouse.y); if (d < 70 && nd.a < .5) fire(nd, .8); }
-    for (let i = pulses.length - 1; i >= 0; i--) {
-      const p = pulses[i]; p.t += p.v * dt / 16;
-      const x = p.a.x + (p.b.x - p.a.x) * p.t, y = p.a.y + (p.b.y - p.a.y) * p.t;
-      const tx = p.a.x + (p.b.x - p.a.x) * Math.max(0, p.t - .18), ty = p.a.y + (p.b.y - p.a.y) * Math.max(0, p.t - .18);
-      const g = cx.createLinearGradient(tx, ty, x, y);
-      g.addColorStop(0, `rgba(${FIRE},0)`); g.addColorStop(1, `rgba(${FIRE},.95)`);
-      cx.strokeStyle = g; cx.lineWidth = 2.2; cx.beginPath(); cx.moveTo(tx, ty); cx.lineTo(x, y); cx.stroke();
-      if (p.t >= 1) { pulses.splice(i, 1); if (Math.random() < .75) fire(p.b, .7); else p.b.a = Math.min(1, p.b.a + .6); }
-    }
-    if (pulses.length > 140) pulses.splice(0, pulses.length - 140);
-    for (const nd of nodes) {
-      const r = 5 + (nd.li === 2 ? 1.5 : 0);
-      if (nd.a > .02) { cx.fillStyle = `rgba(${FIRE},${nd.a * .22})`; cx.beginPath(); cx.arc(nd.x, nd.y, r + 10 * nd.a, 0, 7); cx.fill(); }
-      cx.fillStyle = nd.a > .15 ? `rgb(${FIRE})` : ink; cx.beginPath(); cx.arc(nd.x, nd.y, r, 0, 7); cx.fill();
-      nd.a *= Math.pow(.94, dt / 16);
-    }
-    cx.globalAlpha = 1;
-    if (!reduce) requestAnimationFrame(frame);
-  }
-  const ro = new ResizeObserver(() => { build(); if (reduce) frame(16); });
-  ro.observe(cv);
-  const hero = document.getElementById("top");
-  hero.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); mouse = { x: e.clientX - r.left, y: e.clientY - r.top }; });
-  hero.addEventListener("pointerleave", () => mouse = null);
-  build(); if (!reduce) requestAnimationFrame(frame); else frame(16);
+  disc(IN.map(i => i[0]), -7.2, 3.6, "in");
+  disc(Array.from({ length: 34 }, (_, i) => "f1_" + i), -3.6, 3.4, "f");
+  disc(WORK.map(w => w.id), 0, 2.3, "work");
+  disc(Array.from({ length: 26 }, (_, i) => "f2_" + i), 3.6, 3, "f");
+  disc(OUT.map(o => o[0]), 7.2, 2.5, "out");
+  const N = nodes.length, idx = Object.fromEntries(nodes.map((n, i) => [n.id, i]));
+  const where = f => nodes.map((n, i) => f(n) ? i : -1).filter(i => i >= 0);
+  const I = where(n => n.kind === "in"), Wk = where(n => n.kind === "work"), O = where(n => n.kind === "out");
+  const F1 = where(n => n.id.startsWith("f1_")), F2 = where(n => n.id.startsWith("f2_"));
 
-  /* ---------- Traceable 3-layer network ---------- */
-  const IN = [
-    ["py", "Python"], ["ts", "TypeScript"], ["web", "JavaScript / HTML / CSS"], ["react", "React / Next.js"], ["node", "Node.js / Express"],
-    ["fb", "Firebase"], ["gcp", "Google Cloud"], ["ci", "Docker / CI/CD"], ["sql", "PostgreSQL"],
-    ["torch", "PyTorch"], ["ml", "XGBoost / scikit-learn"], ["rl", "Reinforcement learning"],
-    ["nlp", "Embeddings / NLP"], ["llm", "LLM APIs"], ["gl", "WebGL2 / GLSL"], ["qt", "PyQt6"]
-  ];
-  const HID = [
-    { id: "psco", t: "PS&Co Data Lab", s: "Digital Analyst co-op", k: "Role · Sep 2026 – Present", ins: ["ts", "web", "react", "node", "fb", "gcp", "ci"],
-      d: "One of three engineers shipping the Intelligence Hub. Built PDF export on Cloud Run, fixed a production-only failure, traced a survey encoding bug across stored data and shipped the fixes, and consolidated duplicated comparison logic.", href: "#experience", link: "See the role" },
-    { id: "safe", t: "Safety Assurance RA", s: "UVic, with Prof. Diemert", k: "Research · Oct 2026 – Present", ins: ["py", "torch", "nlp"],
-      d: "Testing whether embedding models capture similarity between failure modes in safety-critical systems, using a 500-node assurance case for CERN's Large Hadron Collider.", href: "projects/safety-research.html", link: "Read the write-up" },
-    { id: "gaidg", t: "GAIDG Lab RA", s: "Energy dispatch RL", k: "Research · Feb – Jun 2026", ins: ["py", "torch", "rl"],
-      d: "Built a custom Gymnasium environment for stochastic energy dispatch and trained a Soft Actor-Critic agent with stable-baselines3, with nonlinear cost modelling and automated data validation.", href: "projects/energy-rl.html", link: "Read the write-up" },
-    { id: "puck", t: "Puck Prep", s: "Demand forecasting", k: "Project · Mar 2026", ins: ["py", "ml", "react", "llm"],
-      d: "Forecasts concession demand for Victoria Royals games from 240K+ point-of-sale transactions, streams live changes to a React dashboard over WebSockets, and uses Claude Haiku to explain drift.", href: "projects/puck-prep.html", link: "Read the case study" },
-    { id: "house", t: "Rental Housing Analytics", s: "ETL + ML platform", k: "Project · Apr 2026", ins: ["py", "sql", "ml", "react", "ts", "ci"],
-      d: "ETL on CMHC and Statistics Canada data, an XGBoost model validated city by city, a FastAPI back end and Next.js dashboard, deployed by a 4-stage CI/CD pipeline.", href: "projects/housing.html", link: "Read the case study" },
-    { id: "clinic", t: "Medical Clinic System", s: "Note classifier", k: "Project · Software engineering", ins: ["py", "ml", "qt"],
-      d: "An MVC patient-records app with a PyQt6 GUI and CLI, plus a TF-IDF and Naive Bayes layer that sorts clinical notes into four categories with a confidence level.", href: "projects/clinic-system.html", link: "Read the case study" },
-    { id: "park", t: "3D Park Scene", s: "Raw WebGL2", k: "Project · Computer graphics", ins: ["gl", "web"],
-      d: "A park scene with hierarchical models, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures, built without any 3D library.", href: "projects/park-scene.html", link: "Read the case study" }
-  ];
-  const OUT = [
-    ["o1", "71/299 corrupted schemas found and fixed", "psco"],
-    ["o2", "PDF export live in production", "psco"],
-    ["o3", "ρ 0.65–0.85 model agreement measured", "safe"],
-    ["o4", "~315 mean reward at convergence", "gaidg"],
-    ["o5", "±15% median forecast error", "puck"],
-    ["o6", "Validated across 18 cities", "house"],
-    ["o9", "Notes sorted into 4 categories", "clinic"],
-    ["o10", "Real-time day-to-night scene", "park"]
-  ];
-  const label = Object.fromEntries([...IN.map(([i, l]) => [i, l]), ...HID.map(h => [h.id, h.t]), ...OUT.map(([i, l]) => [i, l])]);
-  const btn = (id, html, cls = "") => `<button class="n ${cls}" type="button" data-id="${id}">${html}</button>`;
-  document.getElementById("Lin").innerHTML = IN.map(([id, l]) => btn(id, `<span>${l}</span>`)).join("");
-  document.getElementById("Lhid").innerHTML = HID.map(h => btn(h.id, `<span>${h.t}<small>${h.s}</small></span>`)).join("");
-  document.getElementById("Lout").innerHTML = OUT.map(([id, l]) => btn(id, `<span>${l}</span>`)).join("");
+  const edges = [];
+  WORK.forEach(w => w.ins.forEach(i => edges.push({ a: idx[i], b: idx[w.id], real: true, cur: 0 })));
+  OUT.forEach(o => edges.push({ a: idx[o[3]], b: idx[o[0]], real: true, cur: 0 }));
+  const pick = arr => arr[(rnd() * arr.length) | 0];
+  F1.forEach(f => { for (let k = 0; k < 3; k++) edges.push({ a: pick(I), b: f, cur: 0 }); for (let k = 0; k < 2; k++) edges.push({ a: f, b: pick(Wk), cur: 0 }); });
+  F2.forEach(f => { for (let k = 0; k < 2; k++) edges.push({ a: pick(Wk), b: f, cur: 0 }); for (let k = 0; k < 2; k++) edges.push({ a: f, b: pick(O), cur: 0 }); });
 
-  const E = [];
-  HID.forEach(h => h.ins.forEach(i => E.push([i, h.id])));
-  OUT.forEach(([o, , h]) => E.push([h, o]));
-
-  const map = document.getElementById("map"), svg = document.getElementById("edges"), panel = document.getElementById("panel");
-  const el = id => map.querySelector(`[data-id="${id}"]`);
-  function drawEdges() {
-    const m = map.getBoundingClientRect();
-    svg.innerHTML = E.map(([a, b]) => {
-      const A = el(a).getBoundingClientRect(), B = el(b).getBoundingClientRect();
-      let x1, y1, x2, y2, d;
-      if (B.left >= A.right - 4) {
-        x1 = A.right - m.left; y1 = A.top + A.height / 2 - m.top; x2 = B.left - m.left; y2 = B.top + B.height / 2 - m.top;
-        const c = (x2 - x1) * .5; d = `M${x1} ${y1}C${x1 + c} ${y1} ${x2 - c} ${y2} ${x2} ${y2}`;
-      } else {
-        x1 = A.left + A.width / 2 - m.left; y1 = A.bottom - m.top; x2 = B.left + B.width / 2 - m.left; y2 = B.top - m.top;
-        const c = (y2 - y1) * .5; d = `M${x1} ${y1}C${x1} ${y1 + c} ${x2} ${y2 - c} ${x2} ${y2}`;
-      }
-      return `<path class="edge" data-a="${a}" data-b="${b}" d="${d}"/>`;
-    }).join("");
-    if (cur) light(cur, false);
-  }
-  function related(id) {
-    const s = new Set([id]);
-    const h = HID.find(x => x.id === id), o = OUT.find(x => x[0] === id);
-    if (h) { h.ins.forEach(i => s.add(i)); OUT.filter(x => x[2] === id).forEach(x => s.add(x[0])); }
-    else if (o) { const hh = HID.find(x => x.id === o[2]); s.add(hh.id); hh.ins.forEach(i => s.add(i)); }
-    else HID.filter(x => x.ins.includes(id)).forEach(hh => { s.add(hh.id); OUT.filter(x => x[2] === hh.id).forEach(x => s.add(x[0])); });
-    return s;
-  }
-  let cur = null;
-  function light(id, show = true) {
-    cur = id;
-    const s = related(id);
-    map.classList.add("focus");
-    map.querySelectorAll(".n").forEach(n => { n.classList.toggle("on", s.has(n.dataset.id)); n.classList.toggle("sel", n.dataset.id === id); });
-    svg.querySelectorAll(".edge").forEach(p => p.classList.toggle("on", s.has(p.dataset.a) && s.has(p.dataset.b)));
-    if (show) render(id);
-  }
-  function render(id) {
-    const h = HID.find(x => x.id === id), o = OUT.find(x => x[0] === id);
-    if (h || o) {
-      const hh = h || HID.find(x => x.id === o[2]);
-      const outs = OUT.filter(x => x[2] === hh.id).map(x => x[1]);
-      panel.innerHTML = `<div class="k">${o ? "Output · " + o[1] : hh.k}</div><h3>${hh.t}</h3><p class="meta">${hh.s}</p><p>${hh.d}</p>
-        <div class="chips">${hh.ins.map(i => `<span>${label[i]}</span>`).join("")}</div>
-        <p class="meta" style="margin-top:14px">Results: ${outs.join(" · ")}</p>
-        <a href="${hh.href}">${hh.link || "Read more"} →</a>`;
-    } else {
-      const used = HID.filter(x => x.ins.includes(id));
-      panel.innerHTML = `<div class="k">Input</div><h3>${label[id]}</h3><p class="meta">Feeds ${used.length} ${used.length === 1 ? "unit" : "units"} in the hidden layer</p>
-        <div class="chips">${used.map(x => `<span>${x.t}</span>`).join("")}</div>
-        <p>Select any of these to see what it produced.</p>`;
-    }
-  }
-  let auto = true, ai = 0, timer;
-  map.addEventListener("click", e => { const b = e.target.closest(".n"); if (!b) return; auto = false; clearInterval(timer); light(b.dataset.id); });
-  map.addEventListener("pointerover", e => { const b = e.target.closest(".n"); if (!b || e.pointerType !== "mouse") return; auto = false; clearInterval(timer); light(b.dataset.id); });
-  map.addEventListener("focusin", e => { const b = e.target.closest(".n"); if (!b) return; auto = false; clearInterval(timer); light(b.dataset.id); });
-  const mro = new ResizeObserver(drawEdges); mro.observe(map);
-  drawEdges();
-  light(HID[0].id);
-  if (!reduce) timer = setInterval(() => { if (!auto) return; ai = (ai + 1) % HID.length; light(HID[ai].id); }, 3600);
-
-  /* ---------- Every input: weighted skill nodes ---------- */
-  const WK = {
-    P: ["PS&Co Data Lab", "#experience"], S: ["Safety Assurance research", "projects/safety-research.html"], G: ["GAIDG Lab RL", "projects/energy-rl.html"],
-    K: ["Puck Prep", "projects/puck-prep.html"], H: ["Rental Housing Analytics", "projects/housing.html"],
-    C: ["Medical Clinic System", "projects/clinic-system.html"], W: ["3D Park Scene", "projects/park-scene.html"]
-  };
-  const SK = [
-    ["Languages", [["Python","SGKHC"],["TypeScript","PH"],["JavaScript","PW"],["SQL","H"],["GLSL","W"],["HTML5","P"],["CSS","P"],["Java",""],["R",""]]],
-    ["Frontend", [["React","PK"],["Next.js","H"],["Recharts","HK"],["Tailwind CSS","H"],["Vite","K"],["WebGL2","W"],["Highcharts",""]]],
-    ["Backend", [["Node.js","P"],["Express","P"],["REST APIs","PH"],["FastAPI","HK"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["SQLAlchemy","H"],["Flask-Limiter",""],["bcrypt",""]]],
-    ["ML and data", [["PyTorch","SG"],["scikit-learn","KC"],["pandas","SKH"],["NumPy","K"],["Gymnasium","G"],["stable-baselines3","G"],["sentence-transformers","S"],["XGBoost","H"],["Claude API","K"],["Matplotlib",""],["RAG pipelines",""],["OpenAI API",""]]],
-    ["Cloud and DevOps", [["GitHub Actions","PH"],["CI/CD","PH"],["Docker","H"],["Google Cloud Run","P"],["Cloud Storage","P"],["IAM","P"],["gcloud CLI","P"],["GHCR","H"],["Railway","H"],["Cloud Logging",""]]],
-    ["Databases and auth", [["PostgreSQL","H"],["MongoDB",""],["Firebase Auth","P"],["Firestore","P"],["Firebase Admin SDK","P"],["Firebase Storage","P"]]],
-    ["Tools", [["Git","PC"],["GitHub code review","P"],["Gotenberg","P"],["PyQt6","C"],["OpenGL",""]]],
-    ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","P"],["Cross-functional collaboration","P"],["Technical communication","P"]]]
-  ];
-  const clus = document.getElementById("clus"), read = document.getElementById("read");
-  clus.innerHTML = SK.map(([h, xs]) =>
-    `<div class="cl"><h3>${h}<small>${xs.length} nodes</small></h3><div class="nodes">${xs.map(([n, w]) =>
-      `<button type="button" class="sn${w ? " w" : ""}" data-n="${n}" data-w="${w}">${n}${w ? `<span class="wt" aria-label="feeds ${w.length}">${[...w].map(() => "<i></i>").join("")}</span>` : ""}</button>`
-    ).join("")}</div></div>`).join("");
-  function pick(btn) {
-    clus.querySelectorAll(".sn").forEach(b => b.classList.remove("sel", "peer"));
-    btn.classList.add("sel");
-    const w = btn.dataset.w, n = btn.dataset.n;
-    if (w) clus.querySelectorAll(".sn.w").forEach(b => { if (b !== btn && [...b.dataset.w].some(c => w.includes(c))) b.classList.add("peer"); });
-    read.innerHTML = w
-      ? `<div class="k">Input node · feeds ${w.length} ${w.length === 1 ? "unit" : "units"}</div><h3>${n}</h3><p>Wired into:</p><div class="wires">${[...w].map(c => `<a href="${WK[c][1]}">${WK[c][0]}</a>`).join("")}</div>`
-      : `<div class="k">Input node</div><h3>${n}</h3><p>Part of my toolkit from coursework and side work. Not yet wired into a role or project on this page.</p>`;
-  }
-  clus.addEventListener("click", e => { const b = e.target.closest(".sn"); if (b) pick(b); });
-  clus.addEventListener("pointerover", e => { const b = e.target.closest(".sn"); if (b && e.pointerType === "mouse") pick(b); });
-  clus.addEventListener("focusin", e => { const b = e.target.closest(".sn"); if (b) pick(b); });
-  document.querySelector(".seg").addEventListener("click", e => {
-    const b = e.target.closest("button"); if (!b) return;
-    document.querySelectorAll(".seg button").forEach(x => x.setAttribute("aria-pressed", x === b));
-    clus.classList.toggle("only", b.dataset.f === "w");
+  const ptMat = new T.ShaderMaterial({
+    uniforms: { uPR: { value: renderer.getPixelRatio() } },
+    vertexShader: "uniform float uPR; attribute float size; attribute vec3 color; varying vec3 vC;\n" +
+      "void main(){ vec4 mv = modelViewMatrix * vec4(position,1.); gl_PointSize = size * uPR * (260. / -mv.z); gl_Position = projectionMatrix * mv; vC = color; }",
+    fragmentShader: "varying vec3 vC;\nvoid main(){ float d = length(gl_PointCoord - .5); float glow = pow(max(0., 1. - d * 2.), 2.4); float core = smoothstep(.16, .05, d); gl_FragColor = vec4(vC * (glow * .9 + core), glow); }",
+    transparent: true, depthWrite: false, blending: T.AdditiveBlending
   });
-  pick(clus.querySelector(".sn"));
+  function cloud(n) {
+    const g = new T.BufferGeometry(), pos = new Float32Array(n * 3), col = new Float32Array(n * 3), size = new Float32Array(n);
+    g.setAttribute("position", new T.BufferAttribute(pos, 3)); g.setAttribute("color", new T.BufferAttribute(col, 3)); g.setAttribute("size", new T.BufferAttribute(size, 1));
+    return { g, pos, col, size, obj: new T.Points(g, ptMat) };
+  }
+  const pts = cloud(N); nodes.forEach((n, i) => pts.pos.set([n.x, n.y, n.z], i * 3)); net.add(pts.obj);
+
+  const lPos = new Float32Array(edges.length * 6), lCol = new Float32Array(edges.length * 6);
+  edges.forEach((e, k) => { const A = nodes[e.a], B = nodes[e.b]; lPos.set([A.x, A.y, A.z, B.x, B.y, B.z], k * 6); });
+  const lGeo = new T.BufferGeometry();
+  lGeo.setAttribute("position", new T.BufferAttribute(lPos, 3)); lGeo.setAttribute("color", new T.BufferAttribute(lCol, 3));
+  net.add(new T.LineSegments(lGeo, new T.LineBasicMaterial({ vertexColors: true, transparent: true, depthWrite: false, blending: T.AdditiveBlending })));
+
+  const P = 120, pulses = Array.from({ length: P }, () => ({ e: -1, t: 0, v: 0 })), sp = cloud(P); net.add(sp.obj);
+
+  const D = 280, dust = cloud(D);
+  for (let i = 0; i < D; i++) { dust.pos.set([(rnd() - .5) * 46, (rnd() - .5) * 28, (rnd() - .5) * 30 - 8], i * 3); const c = .1 + rnd() * .16; dust.col.set([c, c, c * 1.2], i * 3); dust.size[i] = .5 + rnd() * 1.4; }
+  scene.add(dust.obj);
+
+  const labelBox = $("#labels"), labels = {};
+  nodes.forEach(n => {
+    if (n.kind === "f") return;
+    const d = document.createElement("div"); d.className = "lb" + (n.kind === "out" ? " fire" : "");
+    d.textContent = n.kind === "in" ? inName[n.id] : n.kind === "work" ? byId[n.id].short : OUT.find(o => o[0] === n.id)[1];
+    labelBox.appendChild(d); labels[n.id] = d;
+  });
+
+  const STAGES = {
+    hero:    { p: [0, .6, 18], l: [0, 0, 0], spin: true },
+    inputs:  { p: [-2.4, 1.3, 10.5], l: [-7.2, 0, 0] },
+    work:    { p: [0, 3.4, 23.5], l: [.6, 0, 0], off: .21, rot: -.66 },
+    outputs: { p: [11.2, 1.1, 9.5], l: [7.2, 0, 0] },
+    end:     { p: [0, 1.2, 24], l: [0, 0, 0], spin: true }
+  };
+  const camP = new T.Vector3(0, .6, 18), camL = new T.Vector3(), tP = new T.Vector3(), tL = new T.Vector3();
+  let off = .2, yaw = 0, dYaw = 0, dPitch = 0, dragging = false, lx = 0, ly = 0, moved = 0;
+
+  const ray = new T.Raycaster(); ray.params.Points.threshold = .32;
+  const mouse = new T.Vector2(-9, -9); let hovered = null, overCanvas = false;
+  canvas.addEventListener("pointerdown", e => { dragging = true; moved = 0; lx = e.clientX; ly = e.clientY; canvas.classList.add("drag"); });
+  addEventListener("pointerup", () => {
+    if (!dragging) return;
+    dragging = false; canvas.classList.remove("drag");
+    if (moved < 6 && hovered != null) {
+      const n = nodes[hovered], beh = reduce ? "auto" : "smooth";
+      if (n.kind === "work") document.getElementById("w-" + n.id)?.scrollIntoView({ behavior: beh, block: "center" });
+      else if (n.kind === "in") { $("#inputs").scrollIntoView({ behavior: beh }); const b = document.querySelector(`.sn[data-in="${n.id}"]`); if (b) readSkill(b); }
+      else document.querySelector(`.r[data-out="${n.id}"]`)?.scrollIntoView({ behavior: beh, block: "center" });
+    }
+  });
+  addEventListener("pointermove", e => {
+    if (dragging) { const dx = e.clientX - lx, dy = e.clientY - ly; moved += Math.abs(dx) + Math.abs(dy); dYaw += dx * .006; dPitch = Math.max(-.6, Math.min(.6, dPitch + dy * .004)); lx = e.clientX; ly = e.clientY; }
+  });
+  canvas.addEventListener("pointermove", e => { overCanvas = true; mouse.set(e.clientX / innerWidth * 2 - 1, -(e.clientY / innerHeight) * 2 + 1); });
+  canvas.addEventListener("pointerleave", () => { overCanvas = false; mouse.set(-9, -9); if (hovered != null) hoverPath = null; hovered = null; });
+
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); cam.aspect = w / h;
+    cam.updateProjectionMatrix(); ptMat.uniforms.uPR.value = renderer.getPixelRatio();
+  }
+  addEventListener("resize", resize); resize();
+
+  const WHITE = [.86, .9, 1], FIRE = [1, .3, .24], DIM = [.36, .4, .5], ROSE = [.9, .45, .4];
+  const v = new T.Vector3();
+  let last = performance.now(), time = 0, spawnAcc = 0;
+  function spawn(lit) {
+    const p = pulses.find(p => p.e < 0); if (!p) return;
+    let k, tries = 0;
+    do { k = (Math.random() * edges.length) | 0; tries++; }
+    while (lit.size && !(lit.has(nodes[edges[k].a].id) && lit.has(nodes[edges[k].b].id)) && tries < 40 && Math.random() < .93);
+    p.e = k; p.t = 0; p.v = .45 + Math.random() * .5;
+  }
+
+  function frame(now) {
+    const dt = Math.min(.05, (now - last) / 1000); last = now; time += dt;
+    const S = STAGES[stage] || STAGES.hero, lit = litSet();
+
+    tP.set(...S.p); tL.set(...S.l);
+    const k = reduce ? 1 : 1 - Math.pow(.02, dt);
+    const W0 = innerWidth, H0 = innerHeight;
+    off += ((W0 > 900 ? (S.off || .2) : 0) - off) * k;
+    if (off > .001) cam.setViewOffset(W0, H0, -W0 * off, 0, W0, H0); else cam.clearViewOffset();
+    camP.lerp(tP, k); camL.lerp(tL, k); cam.position.copy(camP); cam.lookAt(camL);
+
+    if (S.spin && !reduce) yaw += dt * .08; else { const tgt = Math.round(yaw / (Math.PI * 2)) * Math.PI * 2 + (S.rot || 0); yaw += (tgt - yaw) * (reduce ? 1 : 1 - Math.pow(.05, dt)); }
+    if (!dragging) { dYaw *= Math.pow(S.spin ? .6 : .08, dt); dPitch *= Math.pow(.08, dt); }
+    net.rotation.set(dPitch + (S.spin && !reduce ? Math.sin(time * .3) * .06 : 0), yaw + dYaw, 0);
+    dust.obj.rotation.y = time * .01;
+
+    let h = null;
+    if (!dragging && overCanvas) {
+      ray.setFromCamera(mouse, cam);
+      const hit = ray.intersectObject(pts.obj).find(x => nodes[x.index].kind !== "f");
+      if (hit) h = hit.index;
+    }
+    if (h !== hovered) { hovered = h; hoverPath = h != null ? pathOf(nodes[h].id) : (overCanvas ? null : hoverPath); }
+    canvas.style.cursor = hovered != null ? "pointer" : "";
+
+    const any = lit.size > 0, ease = 1 - Math.pow(.004, dt);
+    nodes.forEach((n, i) => {
+      const on = lit.has(n.id);
+      n.cur += ((on ? 1 : 0) - n.cur) * ease;
+      const base = n.kind === "f" ? DIM : n.kind === "out" ? ROSE : WHITE;
+      const sz = n.kind === "f" ? 1.1 : n.kind === "out" ? 2.2 : n.kind === "work" ? 2.9 : 1.9;
+      const c = n.cur, g = (any && !on && n.kind !== "f" ? .45 : 1) * (1 + c * .6);
+      for (let j = 0; j < 3; j++) pts.col[i * 3 + j] = (base[j] * (1 - c) + FIRE[j] * c) * g;
+      pts.size[i] = sz * (1 + c * .8) * (i === hovered ? 1.5 : 1) * (1 + .05 * Math.sin(time * 2 + i));
+    });
+    pts.g.attributes.color.needsUpdate = true; pts.g.attributes.size.needsUpdate = true;
+
+    const eEase = 1 - Math.pow(.006, dt);
+    edges.forEach((e, k) => {
+      const on = lit.has(nodes[e.a].id) && lit.has(nodes[e.b].id);
+      const target = on ? (e.real ? .95 : .4) : stage === "end" ? (e.real ? .3 : .12) : (e.real ? .13 : .06);
+      e.cur += (target - e.cur) * eEase;
+      const c = on ? FIRE : WHITE, s = e.cur * (on ? 1 : .55);
+      for (let j = 0; j < 3; j++) { lCol[k * 6 + j] = c[j] * s; lCol[k * 6 + 3 + j] = c[j] * s; }
+    });
+    lGeo.attributes.color.needsUpdate = true;
+
+    if (!reduce) { spawnAcc += dt * (lit.size ? 36 : 20); while (spawnAcc > 1) { spawn(lit); spawnAcc--; } }
+    pulses.forEach((p, i) => {
+      if (p.e < 0) { sp.size[i] = 0; return; }
+      p.t += p.v * dt;
+      if (p.t >= 1) { p.e = -1; sp.size[i] = 0; return; }
+      const e = edges[p.e], A = nodes[e.a], B = nodes[e.b], a = Math.sin(p.t * Math.PI);
+      sp.pos[i * 3] = A.x + (B.x - A.x) * p.t; sp.pos[i * 3 + 1] = A.y + (B.y - A.y) * p.t; sp.pos[i * 3 + 2] = A.z + (B.z - A.z) * p.t;
+      const on = !lit.size || (lit.has(A.id) && lit.has(B.id)), c = on ? FIRE : WHITE;
+      for (let j = 0; j < 3; j++) sp.col[i * 3 + j] = c[j] * a * (on ? 1 : .5);
+      sp.size[i] = (on ? 1.6 : 1) * a;
+    });
+    sp.g.attributes.position.needsUpdate = true; sp.g.attributes.color.needsUpdate = true; sp.g.attributes.size.needsUpdate = true;
+
+    renderer.render(scene, cam);
+
+    if (innerWidth > 900) {
+      const colRight = (document.querySelector("main .col")?.getBoundingClientRect().right || 0) + 30;
+      const showAll = stage !== "hero" && stage !== "end";
+      nodes.forEach((n, i) => {
+        const d = labels[n.id]; if (!d) return;
+        let vis = (showAll && lit.has(n.id) && lit.size <= 18) || i === hovered;
+        if (vis) {
+          v.set(n.x, n.y, n.z); pts.obj.localToWorld(v); v.project(cam);
+          vis = v.z < 1 && Math.abs(v.y) < 1.05 && (v.x * .5 + .5) * innerWidth > colRight && (v.x * .5 + .5) * innerWidth < innerWidth - 40;
+          d.style.transform = `translate(${(v.x * .5 + .5) * innerWidth}px,${(-v.y * .5 + .5) * innerHeight}px) translate(-50%,-160%)`;
+        }
+        d.classList.toggle("on", vis);
+      });
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
 }
 </script>
 </body>

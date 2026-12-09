@@ -13,7 +13,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
-  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <nav aria-label="Site"><a href="../index.html#inputs">Inputs</a><a href="../index.html#hidden">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#outputs">Results</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 
 <section class="band top"><div class="wrap">
@@ -55,7 +55,7 @@
     <a href="housing.html"><small>Previous</small><strong>Rental Housing Analytics</strong></a>
     <a class="r" href="park-scene.html"><small>Next</small><strong>3D Park Scene</strong></a>
   </div>
-  <a class="back" href="../index.html#network">Back to the network</a>
+  <a class="back" href="../index.html#top">Back to the network</a>
 </div></section>
 
 <script type="application/json" id="net">{"layers": [[{"id": "gui", "t": "PyQt6 GUI", "k": "i"}, {"id": "cli", "t": "Command line", "k": "i"}], [{"id": "ctl", "t": "Controller", "k": "h", "s": "CRUD + ML calls"}], [{"id": "mdl", "t": "Models", "k": "h", "s": "Patient, Record, Note"}, {"id": "clf", "t": "Note classifier", "k": "h", "s": "TF-IDF + Naive Bayes"}], [{"id": "json", "t": "JSON store", "k": "h", "s": "patients"}, {"id": "pkl", "t": "Pickle store", "k": "h", "s": "notes"}, {"id": "cat", "t": "Category + confidence", "k": "o"}]], "edges": [["gui", "ctl"], ["cli", "ctl"], ["ctl", "mdl"], ["ctl", "clf"], ["mdl", "json"], ["mdl", "pkl"], ["clf", "cat"]], "live": ["ctl>clf", "clf>cat"]}</script>

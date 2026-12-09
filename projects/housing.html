@@ -13,7 +13,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
-  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <nav aria-label="Site"><a href="../index.html#inputs">Inputs</a><a href="../index.html#hidden">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#outputs">Results</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 
 <section class="band top"><div class="wrap">
@@ -64,7 +64,7 @@
     <a href="puck-prep.html"><small>Previous</small><strong>Puck Prep</strong></a>
     <a class="r" href="clinic-system.html"><small>Next</small><strong>Medical Clinic System</strong></a>
   </div>
-  <a class="back" href="../index.html#network">Back to the network</a>
+  <a class="back" href="../index.html#top">Back to the network</a>
 </div></section>
 
 <script type="application/json" id="net">{"layers": [[{"id": "cmhc", "t": "CMHC Rental Market", "k": "i", "s": "per-city .xlsx"}, {"id": "sc", "t": "Statistics Canada", "k": "i", "s": "price index, income"}], [{"id": "ing", "t": "ingest.py", "k": "h", "s": "fetch, clean, normalise"}], [{"id": "tr", "t": "transform.py", "k": "h", "s": "vacancy, rent growth, tightness"}], [{"id": "db", "t": "PostgreSQL", "k": "h", "s": "via SQLAlchemy"}, {"id": "mod", "t": "model.py", "k": "h", "s": "XGBoost + bootstrap CIs"}], [{"id": "api", "t": "FastAPI", "k": "h", "s": "REST endpoints"}], [{"id": "ui", "t": "Next.js dashboard", "k": "o", "s": "Recharts, on Vercel"}]], "edges": [["cmhc", "ing"], ["sc", "ing"], ["ing", "tr"], ["tr", "db"], ["tr", "mod"], ["db", "mod"], ["mod", "api"], ["tr", "api"], ["api", "ui"]], "live": ["tr>mod", "mod>api", "api>ui"]}</script>

@@ -13,7 +13,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
-  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <nav aria-label="Site"><a href="../index.html#inputs">Inputs</a><a href="../index.html#hidden">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#outputs">Results</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 
 <section class="band top"><div class="wrap">
@@ -46,7 +46,7 @@
     <a href="safety-research.html"><small>Previous</small><strong>Failure-mode similarity research</strong></a>
     <a class="r" href="puck-prep.html"><small>Next</small><strong>Puck Prep</strong></a>
   </div>
-  <a class="back" href="../index.html#network">Back to the network</a>
+  <a class="back" href="../index.html#top">Back to the network</a>
 </div></section>
 
 <script type="application/json" id="net">{"layers": [[{"id": "unc", "t": "Uncertainty", "k": "i", "s": "clipped Gaussians"}], [{"id": "env", "t": "Gymnasium environment", "k": "h", "s": "48 half-hour steps"}], [{"id": "obs", "t": "Observation", "k": "h"}], [{"id": "agent", "t": "SAC agent", "k": "h", "s": "stable-baselines3, PyTorch"}], [{"id": "act", "t": "Dispatch action", "k": "h"}], [{"id": "cost", "t": "Nonlinear cost", "k": "o", "s": "becomes reward"}]], "edges": [["unc", "env"], ["env", "obs"], ["obs", "agent"], ["agent", "act"], ["act", "cost"], ["cost", "env"]], "live": ["env>obs", "obs>agent", "agent>act", "act>cost", "cost>env"]}</script>

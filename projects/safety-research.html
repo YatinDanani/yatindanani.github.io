@@ -13,7 +13,7 @@
 <body>
 <header class="nav"><div class="wrap">
   <a class="mark" href="../index.html"><i aria-hidden="true"></i>Yatin Danani</a>
-  <nav aria-label="Site"><a href="../index.html#network">Network</a><a href="../index.html#experience">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#contact">Contact</a></nav>
+  <nav aria-label="Site"><a href="../index.html#inputs">Inputs</a><a href="../index.html#hidden">Experience</a><a href="../index.html#projects">Projects</a><a href="../index.html#outputs">Results</a><a href="../index.html#contact">Contact</a></nav>
 </div></header>
 
 <section class="band top"><div class="wrap">
@@ -52,7 +52,7 @@
     <a href="park-scene.html"><small>Previous</small><strong>3D Park Scene</strong></a>
     <a class="r" href="energy-rl.html"><small>Next</small><strong>RL for energy dispatch</strong></a>
   </div>
-  <a class="back" href="../index.html#network">Back to the network</a>
+  <a class="back" href="../index.html#top">Back to the network</a>
 </div></section>
 
 <script type="application/json" id="net">{"layers": [[{"id": "case", "t": "LHC assurance case", "k": "i", "s": "500 nodes, from Socrates"}], [{"id": "parse", "t": "Graph parser", "k": "h", "s": "resolve argument structure"}], [{"id": "def", "t": "106 defeaters", "k": "h", "s": "classified by node attacked"}], [{"id": "samp", "t": "Stratified sample", "k": "h", "s": "n = 20 \u2192 190 pairs"}], [{"id": "m1", "t": "Model A", "k": "h"}, {"id": "m2", "t": "Model B", "k": "h"}, {"id": "m3", "t": "Model C", "k": "h"}], [{"id": "cos", "t": "Cosine similarity", "k": "h", "s": "per model, per pair"}], [{"id": "rho", "t": "Cross-model agreement", "k": "o", "s": "Spearman \u03c1"}, {"id": "exp", "t": "Expert coding set", "k": "o"}]], "edges": [["case", "parse"], ["parse", "def"], ["def", "samp"], ["samp", "m1"], ["samp", "m2"], ["samp", "m3"], ["m1", "cos"], ["m2", "cos"], ["m3", "cos"], ["cos", "rho"], ["samp", "exp"]], "live": ["samp>m1", "samp>m2", "samp>m3", "m1>cos", "m2>cos", "m3>cos", "cos>rho"]}</script>

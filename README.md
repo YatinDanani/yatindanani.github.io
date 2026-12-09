@@ -6,11 +6,15 @@ Personal portfolio for Yatin Danani, Combined Computer Science and Mathematics (
 
 ## Sections
 
-- **Hero**: current roles and contact
-- **Highlights**: key figures from recent work
-- **Experience**: PS&Co Data Lab (Digital Analyst co-op), UVic Safety Assurance & NLP research, GAIDG Lab RL research
-- **Projects**: Puck Prep, Canadian Rental Housing Analytics, failure-mode similarity research, RL energy dispatch, Medical Clinic System, 3D Park Scene
-- **Skills** and **Contact**
+The homepage is a neural network you scroll through. A Three.js network (loaded from cdnjs) sits fixed behind the page and the camera moves layer by layer:
+
+- **Hero**: the whole network spinning; drag to rotate, hover a neuron to name it
+- **Layer 1 · Inputs**: every skill, wired to the work that used it
+- **Layer 2 · Hidden**: roles (PS&Co Data Lab, UVic safety research, GAIDG Lab) and projects; each card runs a forward pass as it scrolls into view
+- **Layer 3 · Outputs**: results, each traceable back to its tools
+- **Converged**: contact
+
+A training readout (epoch, loss and a loss curve) follows scroll progress. Without WebGL the page falls back to a static glow, and reduced-motion settings stop the animation.
 
 ## Project write-ups
 
@@ -18,9 +22,7 @@ Personal portfolio for Yatin Danani, Combined Computer Science and Mathematics (
 
 ## Stack
 
-A single static `index.html` (HTML, CSS, vanilla JS). The hero is a live canvas neural network, and the "Trace the network" section maps skills (inputs) to roles and projects (hidden layer) to results (outputs). Fonts: Space Grotesk and Inter from Google Fonts. No build step. It follows the system light/dark setting and is responsive down to 360px.
-
-`profile-web.jpg` is the optimised portrait used on the page; `profile.jpg` is the original.
+Static HTML, CSS and vanilla JS, plus Three.js r128 from cdnjs for the 3D network. Fonts: Space Grotesk and Inter from Google Fonts. No build step. Dark theme throughout; responsive down to 360px (on phones the network becomes a dimmed backdrop).
 
 ## Deploy
 
