@@ -364,9 +364,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       <div class="cl2"><a class="go" href="projects/park-scene.html">Read the case study</a><a href="https://github.com/YatinDanani/Computer-Graphics-3D-Park-Scene">Code</a></div>
     </article>
     <article class="card smalls">
-      <h3>Smaller builds</h3>
+      <h3>Also built</h3>
       <div class="minis">
-        <div class="mini"><strong>Ray Tracer and 3D Renderer</strong><span>CSC 305 · A Python ray tracer with ambient-diffuse-specular lighting and reflections, plus rasterization, texture mapping and camera transforms in OpenGL and GLSL.</span></div>
         <div class="mini"><strong>QR Code Generator</strong><span>A responsive web tool with input validation and cross-browser styling.</span><a href="https://webhome.csc.uvic.ca/~yatindanani/fullmarks.html">Live demo</a></div>
       </div>
     </article>
@@ -520,7 +519,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
     ["py", "Python"], ["ts", "TypeScript"], ["web", "JavaScript / HTML / CSS"], ["react", "React / Next.js"], ["node", "Node.js / Express"],
     ["fb", "Firebase"], ["gcp", "Google Cloud"], ["ci", "Docker / CI/CD"], ["sql", "PostgreSQL"], ["mongo", "MongoDB"],
     ["torch", "PyTorch"], ["ml", "XGBoost / scikit-learn"], ["rl", "Reinforcement learning"],
-    ["nlp", "Embeddings / NLP"], ["llm", "LLM APIs"], ["gl", "OpenGL / WebGL2 / GLSL"], ["qt", "PyQt6"]
+    ["nlp", "Embeddings / NLP"], ["llm", "LLM APIs"], ["gl", "WebGL2 / GLSL"], ["qt", "PyQt6"]
   ];
   const HID = [
     { id: "psco", t: "PS&Co Data Lab", s: "Digital Analyst co-op", k: "Role · Sep 2026 – Present", ins: ["ts", "web", "react", "node", "fb", "gcp", "ci"],
@@ -539,8 +538,6 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       d: "An MVC patient-records app with a PyQt6 GUI and CLI, plus a TF-IDF and Naive Bayes layer that sorts clinical notes into four categories with a confidence level.", href: "projects/clinic-system.html", link: "Read the case study" },
     { id: "park", t: "3D Park Scene", s: "Raw WebGL2", k: "Project · Computer graphics", ins: ["gl", "web"],
       d: "A park scene with hierarchical models, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures, built without any 3D library.", href: "projects/park-scene.html", link: "Read the case study" },
-    { id: "ray", t: "Ray Tracer", s: "CSC 305 graphics", k: "Project · Coursework", ins: ["py", "gl"],
-      d: "A Python ray tracer with ambient-diffuse-specular lighting and reflections, plus rasterization, texture mapping and camera transforms in OpenGL and GLSL.", href: "#projects", link: "See it in projects" },
     { id: "qr", t: "QR Code Generator", s: "Web tool", k: "Project · Web", ins: ["web"],
       d: "A responsive web app for generating QR codes, with input validation and cross-browser styling.", href: "https://webhome.csc.uvic.ca/~yatindanani/fullmarks.html", link: "Open the live tool" }
   ];
@@ -554,7 +551,6 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
     ["o8", "1st place, Inspire Hackathon", "meet"],
     ["o9", "Notes sorted into 4 categories", "clinic"],
     ["o10", "Real-time day-to-night scene", "park"],
-    ["o7", "Reflective scenes rendered", "ray"],
     ["o11", "Live QR code tool", "qr"]
   ];
   const label = Object.fromEntries([...IN.map(([i, l]) => [i, l]), ...HID.map(h => [h.id, h.t]), ...OUT.map(([i, l]) => [i, l])]);
@@ -631,16 +627,16 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
   const WK = {
     P: ["PS&Co Data Lab", "#experience"], S: ["Safety Assurance research", "projects/safety-research.html"], G: ["GAIDG Lab RL", "projects/energy-rl.html"],
     K: ["Puck Prep", "projects/puck-prep.html"], H: ["Rental Housing Analytics", "projects/housing.html"], M: ["Meeting Notetaker AI", "projects/meeting-notetaker.html"],
-    C: ["Medical Clinic System", "projects/clinic-system.html"], W: ["3D Park Scene", "projects/park-scene.html"], R: ["Ray Tracer", "#projects"], Q: ["QR Code Generator", "#projects"]
+    C: ["Medical Clinic System", "projects/clinic-system.html"], W: ["3D Park Scene", "projects/park-scene.html"], Q: ["QR Code Generator", "#projects"]
   };
   const SK = [
-    ["Languages", [["Python","SGKHCR"],["TypeScript","PH"],["JavaScript","PMWQ"],["SQL","H"],["GLSL","RW"],["HTML5","PQ"],["CSS","PQ"],["Java",""],["R",""]]],
+    ["Languages", [["Python","SGKHC"],["TypeScript","PH"],["JavaScript","PMWQ"],["SQL","H"],["GLSL","W"],["HTML5","PQ"],["CSS","PQ"],["Java",""],["R",""]]],
     ["Frontend", [["React","PKM"],["Next.js","H"],["Recharts","HK"],["Tailwind CSS","H"],["Vite","K"],["WebGL2","W"],["Highcharts",""]]],
     ["Backend", [["Node.js","PM"],["Express","PM"],["REST APIs","PHM"],["FastAPI","HK"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["Server-Sent Events","M"],["SQLAlchemy","H"],["Nylas API","M"],["Flask-Limiter",""],["bcrypt",""]]],
     ["ML and data", [["PyTorch","SG"],["scikit-learn","KC"],["pandas","SKH"],["NumPy","K"],["Gymnasium","G"],["stable-baselines3","G"],["sentence-transformers","S"],["XGBoost","H"],["Claude API","K"],["Matplotlib",""],["RAG pipelines",""],["OpenAI API",""]]],
     ["Cloud and DevOps", [["GitHub Actions","PH"],["CI/CD","PH"],["Docker","H"],["Google Cloud Run","P"],["Cloud Storage","P"],["IAM","P"],["gcloud CLI","P"],["GHCR","H"],["Railway","H"],["Cloud Logging",""]]],
     ["Databases and auth", [["PostgreSQL","H"],["MongoDB","M"],["Firebase Auth","P"],["Firestore","P"],["Firebase Admin SDK","P"],["Firebase Storage","P"]]],
-    ["Tools", [["Git","PMC"],["GitHub code review","P"],["Gotenberg","P"],["PyQt6","C"],["OpenGL","R"]]],
+    ["Tools", [["Git","PMC"],["GitHub code review","P"],["Gotenberg","P"],["PyQt6","C"],["OpenGL",""]]],
     ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","PM"],["Cross-functional collaboration","PM"],["Technical communication","P"]]]
   ];
   const clus = document.getElementById("clus"), read = document.getElementById("read");
