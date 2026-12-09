@@ -292,17 +292,9 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 .card .cl2 a{margin-top:0}
 .card a.go{color:var(--fireink)}
 .card.lead a.go{color:var(--fire)}
-.card.smalls h3{margin-top:0}
-.card.wide{grid-column:span 2}
-.minis{display:grid;gap:0;margin-top:6px}
-.mini{padding:14px 0;border-top:1px solid var(--line)}
-.mini:first-child{border-top:0}
-.mini strong{display:block;font:700 16px "Space Grotesk",sans-serif}
-.mini span{display:block;color:var(--slate);font-size:14.5px;margin-top:3px}
-.mini a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;margin-top:0}
+.card.wide{grid-column:1/-1}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:980px){.card.smalls{grid-column:span 2}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.card.lead,.card.wide,.card.smalls{grid-column:auto}.card.lead svg{display:none}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card.lead,.card.wide{grid-column:auto}.card.lead svg{display:none}}
 </style>
 <section class="band projects" id="projects"><div class="wrap">
   <h2>Projects</h2>
@@ -356,12 +348,6 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       <p class="b">A park at dusk with a walking dog, windmills and fireflies, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures.</p>
       <div class="tags"><span>WebGL2</span><span>GLSL</span><span>JavaScript</span></div>
       <div class="cl2"><a class="go" href="projects/park-scene.html">Read the case study</a><a href="https://github.com/YatinDanani/Computer-Graphics-3D-Park-Scene">Code</a></div>
-    </article>
-    <article class="card smalls">
-      <h3>Also built</h3>
-      <div class="minis">
-        <div class="mini"><strong>QR Code Generator</strong><span>A responsive web tool with input validation and cross-browser styling.</span><a href="https://webhome.csc.uvic.ca/~yatindanani/fullmarks.html">Live demo</a></div>
-      </div>
     </article>
   </div>
 </div></section>
@@ -529,9 +515,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
     { id: "clinic", t: "Medical Clinic System", s: "Note classifier", k: "Project · Software engineering", ins: ["py", "ml", "qt"],
       d: "An MVC patient-records app with a PyQt6 GUI and CLI, plus a TF-IDF and Naive Bayes layer that sorts clinical notes into four categories with a confidence level.", href: "projects/clinic-system.html", link: "Read the case study" },
     { id: "park", t: "3D Park Scene", s: "Raw WebGL2", k: "Project · Computer graphics", ins: ["gl", "web"],
-      d: "A park scene with hierarchical models, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures, built without any 3D library.", href: "projects/park-scene.html", link: "Read the case study" },
-    { id: "qr", t: "QR Code Generator", s: "Web tool", k: "Project · Web", ins: ["web"],
-      d: "A responsive web app for generating QR codes, with input validation and cross-browser styling.", href: "https://webhome.csc.uvic.ca/~yatindanani/fullmarks.html", link: "Open the live tool" }
+      d: "A park scene with hierarchical models, a day-to-night lighting cycle, hand-written Blinn-Phong shaders and procedural textures, built without any 3D library.", href: "projects/park-scene.html", link: "Read the case study" }
   ];
   const OUT = [
     ["o1", "71/299 corrupted schemas found and fixed", "psco"],
@@ -541,8 +525,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
     ["o5", "±15% median forecast error", "puck"],
     ["o6", "Validated across 18 cities", "house"],
     ["o9", "Notes sorted into 4 categories", "clinic"],
-    ["o10", "Real-time day-to-night scene", "park"],
-    ["o11", "Live QR code tool", "qr"]
+    ["o10", "Real-time day-to-night scene", "park"]
   ];
   const label = Object.fromEntries([...IN.map(([i, l]) => [i, l]), ...HID.map(h => [h.id, h.t]), ...OUT.map(([i, l]) => [i, l])]);
   const btn = (id, html, cls = "") => `<button class="n ${cls}" type="button" data-id="${id}">${html}</button>`;
@@ -618,10 +601,10 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
   const WK = {
     P: ["PS&Co Data Lab", "#experience"], S: ["Safety Assurance research", "projects/safety-research.html"], G: ["GAIDG Lab RL", "projects/energy-rl.html"],
     K: ["Puck Prep", "projects/puck-prep.html"], H: ["Rental Housing Analytics", "projects/housing.html"],
-    C: ["Medical Clinic System", "projects/clinic-system.html"], W: ["3D Park Scene", "projects/park-scene.html"], Q: ["QR Code Generator", "#projects"]
+    C: ["Medical Clinic System", "projects/clinic-system.html"], W: ["3D Park Scene", "projects/park-scene.html"]
   };
   const SK = [
-    ["Languages", [["Python","SGKHC"],["TypeScript","PH"],["JavaScript","PWQ"],["SQL","H"],["GLSL","W"],["HTML5","PQ"],["CSS","PQ"],["Java",""],["R",""]]],
+    ["Languages", [["Python","SGKHC"],["TypeScript","PH"],["JavaScript","PW"],["SQL","H"],["GLSL","W"],["HTML5","P"],["CSS","P"],["Java",""],["R",""]]],
     ["Frontend", [["React","PK"],["Next.js","H"],["Recharts","HK"],["Tailwind CSS","H"],["Vite","K"],["WebGL2","W"],["Highcharts",""]]],
     ["Backend", [["Node.js","P"],["Express","P"],["REST APIs","PH"],["FastAPI","HK"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["SQLAlchemy","H"],["Flask-Limiter",""],["bcrypt",""]]],
     ["ML and data", [["PyTorch","SG"],["scikit-learn","KC"],["pandas","SKH"],["NumPy","K"],["Gymnasium","G"],["stable-baselines3","G"],["sentence-transformers","S"],["XGBoost","H"],["Claude API","K"],["Matplotlib",""],["RAG pipelines",""],["OpenAI API",""]]],

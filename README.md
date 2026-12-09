@@ -9,7 +9,7 @@ Personal portfolio for Yatin Danani, Combined Computer Science and Mathematics (
 - **Hero**: current roles and contact
 - **Highlights**: key figures from recent work
 - **Experience**: PS&Co Data Lab (Digital Analyst co-op), UVic Safety Assurance & NLP research, GAIDG Lab RL research
-- **Projects**: Puck Prep, Canadian Rental Housing Analytics, failure-mode similarity research, RL energy dispatch, Medical Clinic System, 3D Park Scene, QR Code Generator
+- **Projects**: Puck Prep, Canadian Rental Housing Analytics, failure-mode similarity research, RL energy dispatch, Medical Clinic System, 3D Park Scene
 - **Skills** and **Contact**
 
 ## Project write-ups
