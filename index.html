@@ -293,6 +293,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 .card a.go{color:var(--fireink)}
 .card.lead a.go{color:var(--fire)}
 .card.smalls h3{margin-top:0}
+.card.wide{grid-column:span 2}
 .minis{display:grid;gap:0;margin-top:6px}
 .mini{padding:14px 0;border-top:1px solid var(--line)}
 .mini:first-child{border-top:0}
@@ -300,7 +301,8 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
 .mini span{display:block;color:var(--slate);font-size:14.5px;margin-top:3px}
 .mini a{font-weight:700;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px;margin-top:0}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.grid{grid-template-columns:1fr}.card.lead{grid-column:auto}.card.lead svg{display:none}}
+@media(max-width:980px){.card.smalls{grid-column:span 2}}
+@media(max-width:640px){.grid{grid-template-columns:1fr}.card.lead,.card.wide,.card.smalls{grid-column:auto}.card.lead svg{display:none}}
 </style>
 <section class="band projects" id="projects"><div class="wrap">
   <h2>Projects</h2>
@@ -322,14 +324,6 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       <p class="b">ETL on real CMHC and Statistics Canada data into PostgreSQL, an XGBoost model tested with leave-one-city-out validation and bootstrap intervals, served by FastAPI to a Next.js dashboard, with 4-stage CI/CD.</p>
       <div class="tags"><span>FastAPI</span><span>Next.js</span><span>PostgreSQL</span><span>XGBoost</span><span>Docker</span></div>
       <div class="cl2"><a class="go" href="projects/housing.html">Read the case study</a><a href="https://github.com/YatinDanani/canadian-housing-analysis">Code</a><a href="https://cadhouseanalyze.vercel.app">Live</a></div>
-    </article>
-    <article class="card">
-      <div class="k">1st<small>place, Inspire Hackathon</small></div>
-      <h3>Meeting Notetaker AI</h3>
-      <p class="d">Hackathon · team of 5</p>
-      <p class="b">Real-time AI meeting notes synced with calendars through the Nylas API and webhooks, with live transcription streamed over Server-Sent Events and MongoDB-backed multi-user sessions.</p>
-      <div class="tags"><span>React</span><span>Node.js</span><span>Express</span><span>MongoDB</span><span>Nylas API</span></div>
-      <div class="cl2"><a class="go" href="projects/meeting-notetaker.html">Read the case study</a></div>
     </article>
     <article class="card">
       <div class="k">106<small>defeaters classified</small></div>
@@ -355,7 +349,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       <div class="tags"><span>Python</span><span>PyQt6</span><span>scikit-learn</span></div>
       <div class="cl2"><a class="go" href="projects/clinic-system.html">Read the case study</a><a href="https://github.com/YatinDanani/Medical-Clinic-System--">Code</a></div>
     </article>
-    <article class="card">
+    <article class="card wide">
       <div class="k">0<small>3D libraries used</small></div>
       <h3>3D Park Scene in raw WebGL2</h3>
       <p class="d">Computer graphics</p>
@@ -517,7 +511,7 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
   /* ---------- Traceable 3-layer network ---------- */
   const IN = [
     ["py", "Python"], ["ts", "TypeScript"], ["web", "JavaScript / HTML / CSS"], ["react", "React / Next.js"], ["node", "Node.js / Express"],
-    ["fb", "Firebase"], ["gcp", "Google Cloud"], ["ci", "Docker / CI/CD"], ["sql", "PostgreSQL"], ["mongo", "MongoDB"],
+    ["fb", "Firebase"], ["gcp", "Google Cloud"], ["ci", "Docker / CI/CD"], ["sql", "PostgreSQL"],
     ["torch", "PyTorch"], ["ml", "XGBoost / scikit-learn"], ["rl", "Reinforcement learning"],
     ["nlp", "Embeddings / NLP"], ["llm", "LLM APIs"], ["gl", "WebGL2 / GLSL"], ["qt", "PyQt6"]
   ];
@@ -532,8 +526,6 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
       d: "Forecasts concession demand for Victoria Royals games from 240K+ point-of-sale transactions, streams live changes to a React dashboard over WebSockets, and uses Claude Haiku to explain drift.", href: "projects/puck-prep.html", link: "Read the case study" },
     { id: "house", t: "Rental Housing Analytics", s: "ETL + ML platform", k: "Project · Apr 2026", ins: ["py", "sql", "ml", "react", "ts", "ci"],
       d: "ETL on CMHC and Statistics Canada data, an XGBoost model validated city by city, a FastAPI back end and Next.js dashboard, deployed by a 4-stage CI/CD pipeline.", href: "projects/housing.html", link: "Read the case study" },
-    { id: "meet", t: "Meeting Notetaker AI", s: "1st place hackathon", k: "Project · Inspire Hackathon", ins: ["react", "node", "mongo", "web"],
-      d: "Real-time AI meeting notes synced with calendars through the Nylas API and webhooks, streaming live transcription over Server-Sent Events. Built by a team of five.", href: "projects/meeting-notetaker.html", link: "Read the case study" },
     { id: "clinic", t: "Medical Clinic System", s: "Note classifier", k: "Project · Software engineering", ins: ["py", "ml", "qt"],
       d: "An MVC patient-records app with a PyQt6 GUI and CLI, plus a TF-IDF and Naive Bayes layer that sorts clinical notes into four categories with a confidence level.", href: "projects/clinic-system.html", link: "Read the case study" },
     { id: "park", t: "3D Park Scene", s: "Raw WebGL2", k: "Project · Computer graphics", ins: ["gl", "web"],
@@ -548,7 +540,6 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
     ["o4", "~315 mean reward at convergence", "gaidg"],
     ["o5", "±15% median forecast error", "puck"],
     ["o6", "Validated across 18 cities", "house"],
-    ["o8", "1st place, Inspire Hackathon", "meet"],
     ["o9", "Notes sorted into 4 categories", "clinic"],
     ["o10", "Real-time day-to-night scene", "park"],
     ["o11", "Live QR code tool", "qr"]
@@ -626,18 +617,18 @@ summary{cursor:pointer;font-weight:700;min-height:44px;display:inline-flex;align
   /* ---------- Every input: weighted skill nodes ---------- */
   const WK = {
     P: ["PS&Co Data Lab", "#experience"], S: ["Safety Assurance research", "projects/safety-research.html"], G: ["GAIDG Lab RL", "projects/energy-rl.html"],
-    K: ["Puck Prep", "projects/puck-prep.html"], H: ["Rental Housing Analytics", "projects/housing.html"], M: ["Meeting Notetaker AI", "projects/meeting-notetaker.html"],
+    K: ["Puck Prep", "projects/puck-prep.html"], H: ["Rental Housing Analytics", "projects/housing.html"],
     C: ["Medical Clinic System", "projects/clinic-system.html"], W: ["3D Park Scene", "projects/park-scene.html"], Q: ["QR Code Generator", "#projects"]
   };
   const SK = [
-    ["Languages", [["Python","SGKHC"],["TypeScript","PH"],["JavaScript","PMWQ"],["SQL","H"],["GLSL","W"],["HTML5","PQ"],["CSS","PQ"],["Java",""],["R",""]]],
-    ["Frontend", [["React","PKM"],["Next.js","H"],["Recharts","HK"],["Tailwind CSS","H"],["Vite","K"],["WebGL2","W"],["Highcharts",""]]],
-    ["Backend", [["Node.js","PM"],["Express","PM"],["REST APIs","PHM"],["FastAPI","HK"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["Server-Sent Events","M"],["SQLAlchemy","H"],["Nylas API","M"],["Flask-Limiter",""],["bcrypt",""]]],
+    ["Languages", [["Python","SGKHC"],["TypeScript","PH"],["JavaScript","PWQ"],["SQL","H"],["GLSL","W"],["HTML5","PQ"],["CSS","PQ"],["Java",""],["R",""]]],
+    ["Frontend", [["React","PK"],["Next.js","H"],["Recharts","HK"],["Tailwind CSS","H"],["Vite","K"],["WebGL2","W"],["Highcharts",""]]],
+    ["Backend", [["Node.js","P"],["Express","P"],["REST APIs","PH"],["FastAPI","HK"],["Flask","K"],["Flask-SocketIO","K"],["WebSockets","K"],["SQLAlchemy","H"],["Flask-Limiter",""],["bcrypt",""]]],
     ["ML and data", [["PyTorch","SG"],["scikit-learn","KC"],["pandas","SKH"],["NumPy","K"],["Gymnasium","G"],["stable-baselines3","G"],["sentence-transformers","S"],["XGBoost","H"],["Claude API","K"],["Matplotlib",""],["RAG pipelines",""],["OpenAI API",""]]],
     ["Cloud and DevOps", [["GitHub Actions","PH"],["CI/CD","PH"],["Docker","H"],["Google Cloud Run","P"],["Cloud Storage","P"],["IAM","P"],["gcloud CLI","P"],["GHCR","H"],["Railway","H"],["Cloud Logging",""]]],
-    ["Databases and auth", [["PostgreSQL","H"],["MongoDB","M"],["Firebase Auth","P"],["Firestore","P"],["Firebase Admin SDK","P"],["Firebase Storage","P"]]],
-    ["Tools", [["Git","PMC"],["GitHub code review","P"],["Gotenberg","P"],["PyQt6","C"],["OpenGL",""]]],
-    ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","PM"],["Cross-functional collaboration","PM"],["Technical communication","P"]]]
+    ["Databases and auth", [["PostgreSQL","H"],["MongoDB",""],["Firebase Auth","P"],["Firestore","P"],["Firebase Admin SDK","P"],["Firebase Storage","P"]]],
+    ["Tools", [["Git","PC"],["GitHub code review","P"],["Gotenberg","P"],["PyQt6","C"],["OpenGL",""]]],
+    ["Ways of working", [["Production debugging","P"],["Technical documentation","PSG"],["Peer code review","P"],["Cross-functional collaboration","P"],["Technical communication","P"]]]
   ];
   const clus = document.getElementById("clus"), read = document.getElementById("read");
   clus.innerHTML = SK.map(([h, xs]) =>
